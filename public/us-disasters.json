@@ -9,6 +9,92 @@
   },
   "items": [
     {
+      "id": "ee9c88664dcadfdda76b",
+      "title": "Major disaster declared: Severe Storms and Flooding, Florida (DR-4957)",
+      "content_text": "FEMA major disaster declaration for Florida (flood), declared 2026-11-26.",
+      "date_published": "2026-11-26T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "ee9c88664dcadfdda76b",
+          "source": "web",
+          "type": "change",
+          "key": "https://www.fema.gov/api/open/v1/FemaWebDisasterDeclarations?$orderby=declarationDate%20desc&$top=50#4957",
+          "source_url": "https://www.fema.gov/api/open/v1/FemaWebDisasterDeclarations?$orderby=declarationDate%20desc&$top=50",
+          "timestamp": null,
+          "observed_at": "2026-11-28T12:23:50Z",
+          "data": {
+            "change": "added",
+            "label": "Major disaster declared: Severe Storms and Flooding, Florida (DR-4957)",
+            "item_type": "record",
+            "summary": "added: Major disaster declared: Severe Storms and Flooding, Florida (DR-4957)",
+            "after": {
+              "title": "Major disaster declared: Severe Storms and Flooding, Florida (DR-4957)",
+              "summary": "FEMA major disaster declaration for Florida (flood), declared 2026-11-26.",
+              "link": "https://www.fema.gov/disaster/4957",
+              "published_at": "2026-11-26T00:00:00.000Z",
+              "number": 4957
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.fema.gov/api/open/v1/FemaWebDisasterDeclarations?$orderby=declarationDate%20desc&$top=50",
+            "content_type": "application/json",
+            "elapsed_ms": 169,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "kind=replace(replace(declarationType, \"^Major Disaster$\", \"Major disaster\"), \"^Fire Management$\", \"Fire management\")",
+                  "code=replace(replace(replace(declarationType, \"^Major Disaster$\", \"DR\"), \"^Emergency$\", \"EM\"), \"^Fire Management$\", \"FM\")",
+                  "title=kind + \" declared: \" + readable(disasterName) + \", \" + stateName + \" (\" + code + \"-\" + disasterNumber + \")\"",
+                  "summary=\"FEMA \" + lower(kind) + \" declaration for \" + stateName + \" (\" + lower(incidentType) + \"), declared \" + replace(declarationDate, \"T.*$\", \"\") + \".\"",
+                  "link=\"https://www.fema.gov/disaster/\" + disasterNumber",
+                  "published_at=declarationDate",
+                  "number=disasterNumber"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "number"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "number",
+                "namespace": "us-disasters",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.fema.gov/disaster/4957"
+    },
+    {
       "id": "1dd195afe1d92b1eb20b",
       "title": "Emergency declared: Munitions Detonation, Iowa (EM-3661)",
       "content_text": "FEMA emergency declaration for Iowa (explosion), declared 2026-11-24.",
