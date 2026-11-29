@@ -9,6 +9,115 @@
   },
   "items": [
     {
+      "id": "19cc4d5f4027d777d5bc",
+      "title": "POTS Money: $5.7M lost (key compromise)",
+      "content_text": "Private Key Compromised. Target: DeFi Protocol. From DefiLlama's list of hacks.",
+      "date_published": "2026-11-29T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "19cc4d5f4027d777d5bc",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.llama.fi/hacks#POTS Money 1795910400",
+          "source_url": "https://api.llama.fi/hacks",
+          "timestamp": null,
+          "observed_at": "2026-11-29T22:56:48Z",
+          "data": {
+            "change": "added",
+            "label": "POTS Money: $5.7M lost (key compromise)",
+            "item_type": "record",
+            "summary": "added: POTS Money: $5.7M lost (key compromise)",
+            "after": {
+              "title": "POTS Money: $5.7M lost (key compromise)",
+              "summary": "Private Key Compromised. Target: DeFi Protocol. From DefiLlama's list of hacks.",
+              "published_at": "2026-11-29T00:00:00Z",
+              "link": "https://defillama.com/hacks",
+              "id": "POTS Money 1795910400",
+              "chain": [
+                "BSC"
+              ],
+              "amount": 5724519
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.llama.fi/hacks",
+            "content_type": "application/json",
+            "elapsed_ms": 33,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "date"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "limit",
+              "version": "0.10.62",
+              "args": {
+                "count": 50
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "lost=\"$\" + short(amount)",
+                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
+                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
+                  "summary=default(technique + \". \", \"\") + default(\"Target: \" + targetType + \". \", \"\") + \"From DefiLlama's list of hacks.\"",
+                  "published_at=date(date)",
+                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
+                  "id=name + \" \" + date"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title=title|untold",
+                  "summary",
+                  "published_at",
+                  "link",
+                  "id",
+                  "chain",
+                  "amount"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "crypto-hacks",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://defillama.com/hacks"
+    },
+    {
       "id": "0c0d7a8fab0a69791fee",
       "title": "Atoshi Bridge: $60.3K lost (key compromise)",
       "content_text": "Deployer Key Compromised. Target: DeFi Protocol. From DefiLlama's list of hacks.",
@@ -10766,117 +10875,6 @@
                 "Ethereum"
               ],
               "amount": 1828589.378132
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.llama.fi/hacks",
-            "content_type": "application/json",
-            "elapsed_ms": 29,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.3.2"
-            },
-            {
-              "step": "sort",
-              "version": "0.3.2",
-              "args": {
-                "by": [
-                  "date"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "limit",
-              "version": "0.3.2",
-              "args": {
-                "count": 50
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.3.2",
-              "args": {
-                "assign": [
-                  "lost=replace(replace(\"\" + amount, \"^(\\\\d+)(\\\\d)\\\\d{5}(\\\\.\\\\d+)?$\", \"$\\\\1.\\\\2M\"), \"^(\\\\d+)\\\\d{3}(\\\\.\\\\d+)?$\", \"$\\\\1K\")",
-                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
-                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
-                  "summary=technique + \". Target: \" + targetType + \".\"",
-                  "published_at=date(date)",
-                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
-                  "id=name + \" \" + date"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.3.2",
-              "args": {
-                "fields": [
-                  "title=title|untold",
-                  "summary",
-                  "published_at",
-                  "link",
-                  "id",
-                  "chain",
-                  "amount"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.3.2",
-              "args": {
-                "key": "id",
-                "namespace": "crypto-hacks",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://defillama.com/hacks"
-    },
-    {
-      "id": "4c04cf6b002aad6774df",
-      "title": "Meter: hacked, amount not disclosed (protocol logic)",
-      "content_text": "published_at 2026-09-23T00:00:00Z",
-      "date_published": "2026-09-23T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "4c04cf6b002aad6774df",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.llama.fi/hacks#Meter 1790121600",
-          "source_url": "https://api.llama.fi/hacks",
-          "timestamp": null,
-          "observed_at": "2026-09-25T23:17:43Z",
-          "data": {
-            "change": "added",
-            "label": "Meter: hacked, amount not disclosed (protocol logic)",
-            "item_type": "record",
-            "summary": "added: Meter: hacked, amount not disclosed (protocol logic)",
-            "after": {
-              "title": "Meter: hacked, amount not disclosed (protocol logic)",
-              "summary": "Unknown. Target: Chain.",
-              "published_at": "2026-09-23T00:00:00Z",
-              "link": "https://defillama.com/hacks",
-              "id": "Meter 1790121600",
-              "chain": [
-                "Meter",
-                "BSC",
-                "Ethereum"
-              ],
-              "amount": null
             }
           },
           "metadata": {
