@@ -9,6 +9,112 @@
   },
   "items": [
     {
+      "id": "9e523d75023a785a1566",
+      "title": "Removed: Upbit lists Blur (KRW-BLUR)",
+      "content_text": "A new trading pair on Upbit's public market list: KRW-BLUR. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-11-30T06:31:16Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "9e523d75023a785a1566",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit KRW-BLUR",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-11-30T06:31:16Z",
+          "data": {
+            "change": "removed",
+            "label": "Upbit lists Blur (KRW-BLUR)",
+            "item_type": "record",
+            "summary": "removed: Upbit lists Blur (KRW-BLUR)",
+            "before": {
+              "pair": "KRW-BLUR",
+              "name": "Blur",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists Blur (KRW-BLUR)",
+              "summary": "A new trading pair on Upbit's public market list: KRW-BLUR. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit KRW-BLUR"
+            }
+          },
+          "metadata": {
+            "seen": "2026-10-04T20:53:06Z"
+          },
+          "provenance": [
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
+      "id": "36f027ea8f35f7ea23dd",
+      "title": "Removed: Upbit lists Blur (BTC-BLUR)",
+      "content_text": "A new trading pair on Upbit's public market list: BTC-BLUR. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-11-30T06:31:16Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "36f027ea8f35f7ea23dd",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit BTC-BLUR",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-11-30T06:31:16Z",
+          "data": {
+            "change": "removed",
+            "label": "Upbit lists Blur (BTC-BLUR)",
+            "item_type": "record",
+            "summary": "removed: Upbit lists Blur (BTC-BLUR)",
+            "before": {
+              "pair": "BTC-BLUR",
+              "name": "Blur",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists Blur (BTC-BLUR)",
+              "summary": "A new trading pair on Upbit's public market list: BTC-BLUR. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit BTC-BLUR"
+            }
+          },
+          "metadata": {
+            "seen": "2026-10-04T20:53:06Z"
+          },
+          "provenance": [
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
       "id": "3058b065a7aadd3de206",
       "title": "Upbit lists Flare (USDT-FLR)",
       "content_text": "A new trading pair on Upbit's public market list: USDT-FLR. New tokens are often risky; data, not investment advice.",
@@ -9135,198 +9241,6 @@
               "summary": "A new trading pair on Upbit's public market list: KRW-NIL. New tokens are often risky; data, not investment advice.",
               "published_at": null,
               "listing": "Upbit KRW-NIL"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.upbit.com/v1/market/all",
-            "content_type": "application/json",
-            "elapsed_ms": 179,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://api.upbit.com/v1/market/all"
-    },
-    {
-      "id": "7a979dabb4291014c154",
-      "title": "Upbit lists Concrete (KRW-CT)",
-      "content_text": "A new trading pair on Upbit's public market list: KRW-CT. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-05T09:57:49Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "7a979dabb4291014c154",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.upbit.com/v1/market/all#Upbit KRW-CT",
-          "source_url": "https://api.upbit.com/v1/market/all",
-          "timestamp": null,
-          "observed_at": "2026-11-05T09:57:49Z",
-          "data": {
-            "change": "added",
-            "label": "Upbit lists Concrete (KRW-CT)",
-            "item_type": "record",
-            "summary": "added: Upbit lists Concrete (KRW-CT)",
-            "after": {
-              "pair": "KRW-CT",
-              "name": "Concrete",
-              "quote": null,
-              "listed_at": null,
-              "exchange": "Upbit",
-              "title": "Upbit lists Concrete (KRW-CT)",
-              "summary": "A new trading pair on Upbit's public market list: KRW-CT. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Upbit KRW-CT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.upbit.com/v1/market/all",
-            "content_type": "application/json",
-            "elapsed_ms": 179,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://api.upbit.com/v1/market/all"
-    },
-    {
-      "id": "7fd4b589e3355e76965a",
-      "title": "Upbit lists Pons (USDT-PONS)",
-      "content_text": "A new trading pair on Upbit's public market list: USDT-PONS. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-05T09:57:49Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "7fd4b589e3355e76965a",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.upbit.com/v1/market/all#Upbit USDT-PONS",
-          "source_url": "https://api.upbit.com/v1/market/all",
-          "timestamp": null,
-          "observed_at": "2026-11-05T09:57:49Z",
-          "data": {
-            "change": "added",
-            "label": "Upbit lists Pons (USDT-PONS)",
-            "item_type": "record",
-            "summary": "added: Upbit lists Pons (USDT-PONS)",
-            "after": {
-              "pair": "USDT-PONS",
-              "name": "Pons",
-              "quote": null,
-              "listed_at": null,
-              "exchange": "Upbit",
-              "title": "Upbit lists Pons (USDT-PONS)",
-              "summary": "A new trading pair on Upbit's public market list: USDT-PONS. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Upbit USDT-PONS"
             }
           },
           "metadata": {
