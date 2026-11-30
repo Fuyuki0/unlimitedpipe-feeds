@@ -1,13 +1,109 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "New listings: Coinbase, Binance, OKX, Upbit",
-  "home_page_url": "https://api.upbit.com/v1/market/all",
+  "home_page_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "a38fb590b6d366600252",
+      "title": "Binance lists TTWOB (TTWOBUSDT)",
+      "content_text": "A new trading pair on Binance's public market list: TTWOBUSDT, TTWOB against USDT. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-11-30T12:17:12Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "a38fb590b6d366600252",
+          "source": "web",
+          "type": "change",
+          "key": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false#Binance TTWOBUSDT",
+          "source_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
+          "timestamp": null,
+          "observed_at": "2026-11-30T12:17:12Z",
+          "data": {
+            "change": "added",
+            "label": "Binance lists TTWOB (TTWOBUSDT)",
+            "item_type": "record",
+            "summary": "added: Binance lists TTWOB (TTWOBUSDT)",
+            "after": {
+              "pair": "TTWOBUSDT",
+              "name": "TTWOB",
+              "quote": "USDT",
+              "listed_at": null,
+              "exchange": "Binance",
+              "title": "Binance lists TTWOB (TTWOBUSDT)",
+              "summary": "A new trading pair on Binance's public market list: TTWOBUSDT, TTWOB against USDT. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Binance TTWOBUSDT"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
+            "content_type": "application/json",
+            "elapsed_ms": 500,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false"
+    },
     {
       "id": "9e523d75023a785a1566",
       "title": "Removed: Upbit lists Blur (KRW-BLUR)",
@@ -9145,102 +9241,6 @@
               "summary": "A new trading pair on Upbit's public market list: BTC-CARDS. New tokens are often risky; data, not investment advice.",
               "published_at": null,
               "listing": "Upbit BTC-CARDS"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.upbit.com/v1/market/all",
-            "content_type": "application/json",
-            "elapsed_ms": 179,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://api.upbit.com/v1/market/all"
-    },
-    {
-      "id": "7f042f61019c239a0790",
-      "title": "Upbit lists Nillion (KRW-NIL)",
-      "content_text": "A new trading pair on Upbit's public market list: KRW-NIL. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-05T09:57:49Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "7f042f61019c239a0790",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.upbit.com/v1/market/all#Upbit KRW-NIL",
-          "source_url": "https://api.upbit.com/v1/market/all",
-          "timestamp": null,
-          "observed_at": "2026-11-05T09:57:49Z",
-          "data": {
-            "change": "added",
-            "label": "Upbit lists Nillion (KRW-NIL)",
-            "item_type": "record",
-            "summary": "added: Upbit lists Nillion (KRW-NIL)",
-            "after": {
-              "pair": "KRW-NIL",
-              "name": "Nillion",
-              "quote": null,
-              "listed_at": null,
-              "exchange": "Upbit",
-              "title": "Upbit lists Nillion (KRW-NIL)",
-              "summary": "A new trading pair on Upbit's public market list: KRW-NIL. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Upbit KRW-NIL"
             }
           },
           "metadata": {
