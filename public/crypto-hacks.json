@@ -9,6 +9,115 @@
   },
   "items": [
     {
+      "id": "468b69c38c183205e0fd",
+      "title": "EYEONTHESKY (EOS): $68.7K lost (token & share accounting)",
+      "content_text": "Arithmetic Error. Target: DeFi Protocol. From DefiLlama's list of hacks.",
+      "date_published": "2026-11-29T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "468b69c38c183205e0fd",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.llama.fi/hacks#EYEONTHESKY (EOS) 1795910400",
+          "source_url": "https://api.llama.fi/hacks",
+          "timestamp": null,
+          "observed_at": "2026-11-30T19:59:05Z",
+          "data": {
+            "change": "added",
+            "label": "EYEONTHESKY (EOS): $68.7K lost (token & share accounting)",
+            "item_type": "record",
+            "summary": "added: EYEONTHESKY (EOS): $68.7K lost (token & share accounting)",
+            "after": {
+              "title": "EYEONTHESKY (EOS): $68.7K lost (token & share accounting)",
+              "summary": "Arithmetic Error. Target: DeFi Protocol. From DefiLlama's list of hacks.",
+              "published_at": "2026-11-29T00:00:00Z",
+              "link": "https://defillama.com/hacks",
+              "id": "EYEONTHESKY (EOS) 1795910400",
+              "chain": [
+                "BSC"
+              ],
+              "amount": 68700
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.llama.fi/hacks",
+            "content_type": "application/json",
+            "elapsed_ms": 37,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "date"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "limit",
+              "version": "0.10.62",
+              "args": {
+                "count": 50
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "lost=\"$\" + short(amount)",
+                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
+                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
+                  "summary=default(technique + \". \", \"\") + default(\"Target: \" + targetType + \". \", \"\") + \"From DefiLlama's list of hacks.\"",
+                  "published_at=date(date)",
+                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
+                  "id=name + \" \" + date"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title=title|untold",
+                  "summary",
+                  "published_at",
+                  "link",
+                  "id",
+                  "chain",
+                  "amount"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "crypto-hacks",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://defillama.com/hacks"
+    },
+    {
       "id": "14da16ea966fc88fcdbd",
       "title": "Krystal: $310K lost (frontend & infrastructure)",
       "content_text": "Unknown. Target: DeFi Protocol. From DefiLlama's list of hacks.",
@@ -10763,118 +10872,6 @@
                 "Tron"
               ],
               "amount": 7000000
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.llama.fi/hacks",
-            "content_type": "application/json",
-            "elapsed_ms": 29,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.3.2"
-            },
-            {
-              "step": "sort",
-              "version": "0.3.2",
-              "args": {
-                "by": [
-                  "date"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "limit",
-              "version": "0.3.2",
-              "args": {
-                "count": 50
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.3.2",
-              "args": {
-                "assign": [
-                  "lost=replace(replace(\"\" + amount, \"^(\\\\d+)(\\\\d)\\\\d{5}(\\\\.\\\\d+)?$\", \"$\\\\1.\\\\2M\"), \"^(\\\\d+)\\\\d{3}(\\\\.\\\\d+)?$\", \"$\\\\1K\")",
-                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
-                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
-                  "summary=technique + \". Target: \" + targetType + \".\"",
-                  "published_at=date(date)",
-                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
-                  "id=name + \" \" + date"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.3.2",
-              "args": {
-                "fields": [
-                  "title=title|untold",
-                  "summary",
-                  "published_at",
-                  "link",
-                  "id",
-                  "chain",
-                  "amount"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.3.2",
-              "args": {
-                "key": "id",
-                "namespace": "crypto-hacks",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://defillama.com/hacks"
-    },
-    {
-      "id": "3a3e4e9757df25a40425",
-      "title": "Bitget: $387.0M lost (key compromise)",
-      "content_text": "Hot Wallet Key Compromised. Target: CEX.",
-      "date_published": "2026-09-24T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "3a3e4e9757df25a40425",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.llama.fi/hacks#Bitget 1790208000",
-          "source_url": "https://api.llama.fi/hacks",
-          "timestamp": null,
-          "observed_at": "2026-09-25T23:17:43Z",
-          "data": {
-            "change": "added",
-            "label": "Bitget: $387.0M lost (key compromise)",
-            "item_type": "record",
-            "summary": "added: Bitget: $387.0M lost (key compromise)",
-            "after": {
-              "title": "Bitget: $387.0M lost (key compromise)",
-              "summary": "Hot Wallet Key Compromised. Target: CEX.",
-              "published_at": "2026-09-24T00:00:00Z",
-              "link": "https://defillama.com/hacks",
-              "id": "Bitget 1790208000",
-              "chain": [
-                "Ethereum",
-                "XRP",
-                "Tron",
-                "Zcash"
-              ],
-              "amount": 387000000
             }
           },
           "metadata": {
