@@ -9,6 +9,113 @@
   },
   "items": [
     {
+      "id": "74b6fd188c19be5a6f3b",
+      "title": "CVE-2026-126756 (critical 9.8): The Listdom: AI-powered Business Directory with Classifieds Ads Listings plugin for WordPress is vulnerable to",
+      "content_text": "The Listdom: AI-powered Business Directory with Classifieds Ads Listings plugin for WordPress is vulnerable to Deserialization of Untrusted Data in all versions up to, and including, 6.4.0 via the `args[atts][lsd_display][<skin>][style]` parameter of the unauthenticated `lsd_ajax_search` AJAX handler. The vulnerability exists because the handler accepts an attacker-controlled numeric style value without a capability check, casts it to a post ID, loads the corresponding `WP_Post`, and passes its…",
+      "date_published": "2026-12-02T12:17:18Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "74b6fd188c19be5a6f3b",
+          "source": "web",
+          "type": "change",
+          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-25T00:00:00.000&pubEndDate=2026-12-02T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-126756",
+          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-25T00:00:00.000&pubEndDate=2026-12-02T23:59:59.999&cvssV3Severity=CRITICAL",
+          "timestamp": null,
+          "observed_at": "2026-12-02T12:36:37Z",
+          "data": {
+            "change": "added",
+            "label": "CVE-2026-126756 (critical 9.8): The Listdom: AI-powered Business Directory with Classifieds Ads Listings plugin for WordPress is vulnerable to",
+            "item_type": "record",
+            "summary": "added: CVE-2026-126756 (critical 9.8): The Listdom: AI-powered Business Directory with Classifieds Ads Listings plugin for WordPress is vulnerable to",
+            "after": {
+              "title": "CVE-2026-126756 (critical 9.8): The Listdom: AI-powered Business Directory with Classifieds Ads Listings plugin for WordPress is vulnerable to",
+              "summary": "The Listdom: AI-powered Business Directory with Classifieds Ads Listings plugin for WordPress is vulnerable to Deserialization of Untrusted Data in all versions up to, and including, 6.4.0 via the `args[atts][lsd_display][<skin>][style]` parameter of the unauthenticated `lsd_ajax_search` AJAX handler. The vulnerability exists because the handler accepts an attacker-controlled numeric style value without a capability check, casts it to a post ID, loads the corresponding `WP_Post`, and passes its `post_content` to `maybe_unserialize()` inside `LSD_Skins::contains_map_link()` with no `allowed_classes` restriction. This makes it possible for unauthenticated attackers to achieve remote code execution by chaining four steps: injecting a `role` attribute via an unescaped `REQUEST_URI` interpolation in `templates/dashboard/auth.php` to obtain a plugin-signed role signature, self-registering a Publisher account using the nopriv-exposed `lsd_register` handler, uploading a polyglot JPEG containing embedded PHP as a listing image and storing a serialized gadget chain verbatim in `post_content`, then triggering deserialization via the search handler to cause the `Illuminate\\View\\View` gadget chain to invoke `PhpEngine::evaluatePath()` and `include` the uploaded JPEG, executing arbitrary PHP code on the server. Exploitation requires that an administrator has published a page containing the `[listdom-dashboard]` shortcode (the default setup step Listdom instructs operators to perform during installation) and that guest registration and profile image upload have not been disabled, both of which are enabled by default.",
+              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-126756",
+              "published_at": "2026-12-02T12:17:18.453Z",
+              "id": "CVE-2026-126756"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-25T00:00:00.000&pubEndDate=2026-12-02T23:59:59.999&cvssV3Severity=CRITICAL",
+            "content_type": "application/json",
+            "elapsed_ms": 1340,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "id=cve.id",
+                  "published=cve.published",
+                  "text=cve.descriptions.0.value",
+                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
+                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
+                  "summary=text",
+                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
+                  "published_at=published + \"Z\""
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "id"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "critical-vulnerabilities",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true,
+                "remember": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126756"
+    },
+    {
       "id": "988a19aa09de2bf53933",
       "title": "CVE-2026-119231 (critical 9.1): The 3D Print Pricing Calculator plugin for WordPress is vulnerable to limited file deletion due to insufficient",
       "content_text": "The 3D Print Pricing Calculator plugin for WordPress is vulnerable to limited file deletion due to insufficient file path validation in the ppc3d_handle_file_upload function in all versions up to, and including, 1.4.8.9. This makes it possible for unauthenticated attackers to delete arbitrary files in the wp_upload_dir on the server. The required nonce is emitted to unauthenticated front-end visitors via wp_localize_script, making it trivially obtainable; deletion is constrained to the current…",
@@ -15950,113 +16057,6 @@
         }
       },
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135789"
-    },
-    {
-      "id": "a9b0bedc69daa732a632",
-      "title": "CVE-2026-119582 (critical 9.8): Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in ITG Bilgisayar",
-      "content_text": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in ITG Bilgisayar Teknoloji Grubu Tic. Ltd. Şti. VSRM allows SQL Injection.\n\nThis issue affects vSRM: from v14.08.3 before v14.08.5.",
-      "date_published": "2026-11-24T12:17:17Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "a9b0bedc69daa732a632",
-          "source": "web",
-          "type": "change",
-          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-23T00:00:00.000&pubEndDate=2026-11-30T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-119582",
-          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-23T00:00:00.000&pubEndDate=2026-11-30T23:59:59.999&cvssV3Severity=CRITICAL",
-          "timestamp": null,
-          "observed_at": "2026-11-30T00:43:34Z",
-          "data": {
-            "change": "added",
-            "label": "CVE-2026-119582 (critical 9.8): Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in ITG Bilgisayar",
-            "item_type": "record",
-            "summary": "added: CVE-2026-119582 (critical 9.8): Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in ITG Bilgisayar",
-            "after": {
-              "title": "CVE-2026-119582 (critical 9.8): Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in ITG Bilgisayar",
-              "summary": "Improper neutralization of special elements used in an SQL command ('SQL injection') vulnerability in ITG Bilgisayar Teknoloji Grubu Tic. Ltd. Şti. VSRM allows SQL Injection.\n\nThis issue affects vSRM: from v14.08.3 before v14.08.5.",
-              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-119582",
-              "published_at": "2026-11-24T12:17:17.617Z",
-              "id": "CVE-2026-119582"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-11-23T00:00:00.000&pubEndDate=2026-11-30T23:59:59.999&cvssV3Severity=CRITICAL",
-            "content_type": "application/json",
-            "elapsed_ms": 1543,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "id=cve.id",
-                  "published=cve.published",
-                  "text=cve.descriptions.0.value",
-                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
-                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
-                  "summary=text",
-                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
-                  "published_at=published + \"Z\""
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "id"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "id",
-                "namespace": "critical-vulnerabilities",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true,
-                "remember": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119582"
     }
   ]
 }
