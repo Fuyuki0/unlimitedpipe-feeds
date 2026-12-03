@@ -1,13 +1,114 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "US economic data releases",
-  "home_page_url": "https://apps.bea.gov/rss/rss.xml",
+  "home_page_url": "https://www.census.gov/economic-indicators/indicator.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "fe730ed52d0068f766d8",
+      "title": "Census Bureau: Manufacturers' Shipments, Inventories, and Orders",
+      "content_text": "New orders for manufactured goods in October, up four consecutive months, increased $6.8 billion or 1.0 percent to $685.4 billion.\nOctober 2026: +1.0° % Change\nSeptember 2026 (r): +2.0° % Change",
+      "date_published": "2026-12-03T15:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "fe730ed52d0068f766d8",
+          "source": "rss",
+          "type": "change",
+          "key": "mfg_orders",
+          "source_url": "https://www.census.gov/economic-indicators/indicator.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-03T15:14:14Z",
+          "data": {
+            "change": "added",
+            "label": "Census Bureau: Manufacturers' Shipments, Inventories, and Orders",
+            "item_type": "entry",
+            "summary": "added: Census Bureau: Manufacturers' Shipments, Inventories, and Orders",
+            "after": {
+              "title": "Census Bureau: Manufacturers' Shipments, Inventories, and Orders",
+              "link": "https://www.census.gov/manufacturing/m3/",
+              "id": "mfg_orders",
+              "author": null,
+              "published_at": "2026-12-03T15:00:00Z",
+              "updated_at": "2026-12-03T15:00:00Z",
+              "summary": "New orders for manufactured goods in October, up four consecutive months, increased $6.8 billion or 1.0 percent to $685.4 billion.\nOctober 2026: +1.0° % Change\nSeptember 2026 (r): +2.0° % Change",
+              "categories": [],
+              "feed": {
+                "title": "U.S. Census Bureau Economic Briefing Room",
+                "url": "https://www.census.gov/economic-indicators/",
+                "feed_url": "https://www.census.gov/economic-indicators/indicator.xml"
+              },
+              "agency": "Census Bureau"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.census.gov/economic-indicators/indicator.xml",
+            "elapsed_ms": 137,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (source_url contains \"dol.gov\") or title matches \"(?i)weekly claims|employment situation|job openings\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "agency=replace(replace(replace(source_url, \"^.*bea\\\\.gov.*$\", \"BEA\"), \"^.*census\\\\.gov.*$\", \"Census Bureau\"), \"^.*dol\\\\.gov.*$\", \"Labor Department\")",
+                  "title=agency + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "us-economy",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.census.gov/manufacturing/m3/"
+    },
     {
       "id": "80a9566c06f259c48e56",
       "title": "BEA: GDP by County and Personal Income by County, 2025",
