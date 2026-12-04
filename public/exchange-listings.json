@@ -1,13 +1,685 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "New listings: Coinbase, Binance, OKX, Upbit",
-  "home_page_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
+  "home_page_url": "https://api.upbit.com/v1/market/all",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "ba6f2d9d8fd56f9dc38d",
+      "title": "Upbit lists OpenUSD (USDT-OUSD)",
+      "content_text": "A new trading pair on Upbit's public market list: USDT-OUSD. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-04T06:05:35Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "ba6f2d9d8fd56f9dc38d",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit USDT-OUSD",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-12-04T06:05:35Z",
+          "data": {
+            "change": "added",
+            "label": "Upbit lists OpenUSD (USDT-OUSD)",
+            "item_type": "record",
+            "summary": "added: Upbit lists OpenUSD (USDT-OUSD)",
+            "after": {
+              "pair": "USDT-OUSD",
+              "name": "OpenUSD",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists OpenUSD (USDT-OUSD)",
+              "summary": "A new trading pair on Upbit's public market list: USDT-OUSD. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit USDT-OUSD"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.upbit.com/v1/market/all",
+            "content_type": "application/json",
+            "elapsed_ms": 201,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
+      "id": "6ed973104234b6d68bf1",
+      "title": "Upbit lists First Digital USD (USDT-FDUSD)",
+      "content_text": "A new trading pair on Upbit's public market list: USDT-FDUSD. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-04T06:05:35Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "6ed973104234b6d68bf1",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit USDT-FDUSD",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-12-04T06:05:35Z",
+          "data": {
+            "change": "added",
+            "label": "Upbit lists First Digital USD (USDT-FDUSD)",
+            "item_type": "record",
+            "summary": "added: Upbit lists First Digital USD (USDT-FDUSD)",
+            "after": {
+              "pair": "USDT-FDUSD",
+              "name": "First Digital USD",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists First Digital USD (USDT-FDUSD)",
+              "summary": "A new trading pair on Upbit's public market list: USDT-FDUSD. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit USDT-FDUSD"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.upbit.com/v1/market/all",
+            "content_type": "application/json",
+            "elapsed_ms": 201,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
+      "id": "1f198af73e19388b95be",
+      "title": "Upbit lists First Digital USD (BTC-FDUSD)",
+      "content_text": "A new trading pair on Upbit's public market list: BTC-FDUSD. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-04T06:05:35Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "1f198af73e19388b95be",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit BTC-FDUSD",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-12-04T06:05:35Z",
+          "data": {
+            "change": "added",
+            "label": "Upbit lists First Digital USD (BTC-FDUSD)",
+            "item_type": "record",
+            "summary": "added: Upbit lists First Digital USD (BTC-FDUSD)",
+            "after": {
+              "pair": "BTC-FDUSD",
+              "name": "First Digital USD",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists First Digital USD (BTC-FDUSD)",
+              "summary": "A new trading pair on Upbit's public market list: BTC-FDUSD. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit BTC-FDUSD"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.upbit.com/v1/market/all",
+            "content_type": "application/json",
+            "elapsed_ms": 201,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
+      "id": "69ce401876db2df3a8b9",
+      "title": "Upbit lists OpenUSD (BTC-OUSD)",
+      "content_text": "A new trading pair on Upbit's public market list: BTC-OUSD. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-04T06:05:35Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "69ce401876db2df3a8b9",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit BTC-OUSD",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-12-04T06:05:35Z",
+          "data": {
+            "change": "added",
+            "label": "Upbit lists OpenUSD (BTC-OUSD)",
+            "item_type": "record",
+            "summary": "added: Upbit lists OpenUSD (BTC-OUSD)",
+            "after": {
+              "pair": "BTC-OUSD",
+              "name": "OpenUSD",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists OpenUSD (BTC-OUSD)",
+              "summary": "A new trading pair on Upbit's public market list: BTC-OUSD. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit BTC-OUSD"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.upbit.com/v1/market/all",
+            "content_type": "application/json",
+            "elapsed_ms": 201,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
+      "id": "09991161c8166e380bcb",
+      "title": "Upbit lists Stable (KRW-STABLE)",
+      "content_text": "A new trading pair on Upbit's public market list: KRW-STABLE. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-04T06:05:35Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "09991161c8166e380bcb",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit KRW-STABLE",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-12-04T06:05:35Z",
+          "data": {
+            "change": "added",
+            "label": "Upbit lists Stable (KRW-STABLE)",
+            "item_type": "record",
+            "summary": "added: Upbit lists Stable (KRW-STABLE)",
+            "after": {
+              "pair": "KRW-STABLE",
+              "name": "Stable",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists Stable (KRW-STABLE)",
+              "summary": "A new trading pair on Upbit's public market list: KRW-STABLE. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit KRW-STABLE"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.upbit.com/v1/market/all",
+            "content_type": "application/json",
+            "elapsed_ms": 201,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
+      "id": "d7daca6ad44e02b82eee",
+      "title": "Upbit lists Stable (BTC-STABLE)",
+      "content_text": "A new trading pair on Upbit's public market list: BTC-STABLE. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-04T06:05:35Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "d7daca6ad44e02b82eee",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit BTC-STABLE",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-12-04T06:05:35Z",
+          "data": {
+            "change": "added",
+            "label": "Upbit lists Stable (BTC-STABLE)",
+            "item_type": "record",
+            "summary": "added: Upbit lists Stable (BTC-STABLE)",
+            "after": {
+              "pair": "BTC-STABLE",
+              "name": "Stable",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists Stable (BTC-STABLE)",
+              "summary": "A new trading pair on Upbit's public market list: BTC-STABLE. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit BTC-STABLE"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.upbit.com/v1/market/all",
+            "content_type": "application/json",
+            "elapsed_ms": 201,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
+    {
+      "id": "e17f62273a7983a457f8",
+      "title": "Upbit lists Stable (USDT-STABLE)",
+      "content_text": "A new trading pair on Upbit's public market list: USDT-STABLE. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-04T06:05:35Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "e17f62273a7983a457f8",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.upbit.com/v1/market/all#Upbit USDT-STABLE",
+          "source_url": "https://api.upbit.com/v1/market/all",
+          "timestamp": null,
+          "observed_at": "2026-12-04T06:05:35Z",
+          "data": {
+            "change": "added",
+            "label": "Upbit lists Stable (USDT-STABLE)",
+            "item_type": "record",
+            "summary": "added: Upbit lists Stable (USDT-STABLE)",
+            "after": {
+              "pair": "USDT-STABLE",
+              "name": "Stable",
+              "quote": null,
+              "listed_at": null,
+              "exchange": "Upbit",
+              "title": "Upbit lists Stable (USDT-STABLE)",
+              "summary": "A new trading pair on Upbit's public market list: USDT-STABLE. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Upbit USDT-STABLE"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.upbit.com/v1/market/all",
+            "content_type": "application/json",
+            "elapsed_ms": 201,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.upbit.com/v1/market/all"
+    },
     {
       "id": "9c2c1d7ac7d42f81209a",
       "title": "OKX lists (XKO-USDC)",
@@ -8576,678 +9248,6 @@
             "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
             "content_type": "application/json",
             "elapsed_ms": 263,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "8a08cb7f87ff691155fc",
-      "title": "OKX lists (AERO-TRY)",
-      "content_text": "A new trading pair on OKX's public market list: AERO-TRY,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-11T14:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "8a08cb7f87ff691155fc",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX AERO-TRY",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-11-11T10:22:16Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (AERO-TRY)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (AERO-TRY)",
-            "after": {
-              "pair": "AERO-TRY",
-              "name": "",
-              "quote": "",
-              "listed_at": "1794405600000",
-              "exchange": "OKX",
-              "title": "OKX lists  (AERO-TRY)",
-              "summary": "A new trading pair on OKX's public market list: AERO-TRY,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-11-11T14:00:00Z",
-              "listing": "OKX AERO-TRY"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 263,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "b8166929a35dfea41085",
-      "title": "OKX lists (XIBKR-USDT)",
-      "content_text": "A new trading pair on OKX's public market list: XIBKR-USDT,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-13T06:30:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "b8166929a35dfea41085",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX XIBKR-USDT",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-11-11T09:24:16Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (XIBKR-USDT)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (XIBKR-USDT)",
-            "after": {
-              "pair": "XIBKR-USDT",
-              "name": "",
-              "quote": "",
-              "listed_at": "1794551400000",
-              "exchange": "OKX",
-              "title": "OKX lists  (XIBKR-USDT)",
-              "summary": "A new trading pair on OKX's public market list: XIBKR-USDT,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-11-13T06:30:00Z",
-              "listing": "OKX XIBKR-USDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 242,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "a82ebc5c6fe65819c557",
-      "title": "OKX lists (XCEG-USDT)",
-      "content_text": "A new trading pair on OKX's public market list: XCEG-USDT,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-12T06:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "a82ebc5c6fe65819c557",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX XCEG-USDT",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-11-11T09:24:16Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (XCEG-USDT)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (XCEG-USDT)",
-            "after": {
-              "pair": "XCEG-USDT",
-              "name": "",
-              "quote": "",
-              "listed_at": "1794463200000",
-              "exchange": "OKX",
-              "title": "OKX lists  (XCEG-USDT)",
-              "summary": "A new trading pair on OKX's public market list: XCEG-USDT,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-11-12T06:00:00Z",
-              "listing": "OKX XCEG-USDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 242,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "7d8ff987fe47ebd8f3b6",
-      "title": "OKX lists (XFLEX-USDT)",
-      "content_text": "A new trading pair on OKX's public market list: XFLEX-USDT,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-12T07:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "7d8ff987fe47ebd8f3b6",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX XFLEX-USDT",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-11-11T09:24:16Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (XFLEX-USDT)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (XFLEX-USDT)",
-            "after": {
-              "pair": "XFLEX-USDT",
-              "name": "",
-              "quote": "",
-              "listed_at": "1794466800000",
-              "exchange": "OKX",
-              "title": "OKX lists  (XFLEX-USDT)",
-              "summary": "A new trading pair on OKX's public market list: XFLEX-USDT,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-11-12T07:00:00Z",
-              "listing": "OKX XFLEX-USDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 242,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "20dbfe81c96442ab0187",
-      "title": "OKX lists (XGE-USDT)",
-      "content_text": "A new trading pair on OKX's public market list: XGE-USDT,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-12T07:30:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "20dbfe81c96442ab0187",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX XGE-USDT",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-11-11T09:24:16Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (XGE-USDT)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (XGE-USDT)",
-            "after": {
-              "pair": "XGE-USDT",
-              "name": "",
-              "quote": "",
-              "listed_at": "1794468600000",
-              "exchange": "OKX",
-              "title": "OKX lists  (XGE-USDT)",
-              "summary": "A new trading pair on OKX's public market list: XGE-USDT,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-11-12T07:30:00Z",
-              "listing": "OKX XGE-USDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 242,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "40cc4a23079d38142a48",
-      "title": "OKX lists (XMPWR-USDT)",
-      "content_text": "A new trading pair on OKX's public market list: XMPWR-USDT,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-13T07:30:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "40cc4a23079d38142a48",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX XMPWR-USDT",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-11-11T09:24:16Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (XMPWR-USDT)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (XMPWR-USDT)",
-            "after": {
-              "pair": "XMPWR-USDT",
-              "name": "",
-              "quote": "",
-              "listed_at": "1794555000000",
-              "exchange": "OKX",
-              "title": "OKX lists  (XMPWR-USDT)",
-              "summary": "A new trading pair on OKX's public market list: XMPWR-USDT,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-11-13T07:30:00Z",
-              "listing": "OKX XMPWR-USDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 242,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "5b75cf0c934fb2fcc303",
-      "title": "OKX lists (XMP-USDT)",
-      "content_text": "A new trading pair on OKX's public market list: XMP-USDT,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-13T07:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "5b75cf0c934fb2fcc303",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX XMP-USDT",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-11-11T09:24:16Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (XMP-USDT)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (XMP-USDT)",
-            "after": {
-              "pair": "XMP-USDT",
-              "name": "",
-              "quote": "",
-              "listed_at": "1794553200000",
-              "exchange": "OKX",
-              "title": "OKX lists  (XMP-USDT)",
-              "summary": "A new trading pair on OKX's public market list: XMP-USDT,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-11-13T07:00:00Z",
-              "listing": "OKX XMP-USDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 242,
             "not_modified": false,
             "method": "json"
           },
