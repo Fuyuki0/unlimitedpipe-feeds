@@ -1,13 +1,116 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Central bank interest rate decisions",
-  "home_page_url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+  "home_page_url": "https://www.rbi.org.in/pressreleases_rss.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "08c9ec3202005760a718",
+      "title": "Reserve Bank of India rate decision: Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
+      "content_text": "Reserve Bank of India rate decision: Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
+      "date_published": "2026-12-04T04:57:54Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "08c9ec3202005760a718",
+          "source": "rss",
+          "type": "change",
+          "key": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+          "source_url": "https://www.rbi.org.in/pressreleases_rss.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-04T04:57:54Z",
+          "data": {
+            "change": "added",
+            "label": "Reserve Bank of India rate decision: Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
+            "item_type": "entry",
+            "summary": "added: Reserve Bank of India rate decision: Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
+            "after": {
+              "title": "Reserve Bank of India rate decision: Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
+              "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+              "id": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+              "author": null,
+              "published_at": null,
+              "updated_at": null,
+              "summary": null,
+              "categories": [],
+              "feed": {
+                "title": "PRESS RELEASES FROM RBI",
+                "url": "http://www.rbi.org.in",
+                "feed_url": "https://www.rbi.org.in/pressreleases_rss.xml"
+              },
+              "bank": "Reserve Bank of India"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.rbi.org.in/pressreleases_rss.xml",
+            "elapsed_ms": 76,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "title matches \"(?i)FOMC statement|monetary policy decision|bank rate|statement on monetary policy|policy (interest )?rate|monetary policy statement|resolution of the monetary policy committee|changes to the (key )?(interest )?rates\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "bank=replace(source_url, \"^https?://(?:www\\\\d?\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "bank=replace(replace(replace(replace(bank, \"^federalreserve\\\\.gov$\", \"Federal Reserve\"), \"^ecb\\\\.europa\\\\.eu$\", \"ECB\"), \"^bankofengland\\\\.co\\\\.uk$\", \"Bank of England\"), \"^boj\\\\.or\\\\.jp$\", \"Bank of Japan\")",
+                  "bank=replace(replace(replace(bank, \"^bankofcanada\\\\.ca$\", \"Bank of Canada\"), \"^rba\\\\.gov\\\\.au$\", \"Reserve Bank of Australia\"), \"^rbi\\\\.org\\\\.in$\", \"Reserve Bank of India\")",
+                  "title=bank + \" rate decision: \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "rate-decisions",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116"
+    },
     {
       "id": "ee56ee80191ac182dbbb",
       "title": "Bank of Japan rate decision: Statement on Monetary Policy",
