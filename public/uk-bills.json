@@ -9,6 +9,98 @@
   },
   "items": [
     {
+      "id": "12cdcd567df25ed7861a",
+      "title": "Representation of the People Bill: Committee stage (Lords)",
+      "content_text": "The Representation of the People Bill reached Committee stage in the Lords; it started in the Commons. UK Parliament bills service.",
+      "date_published": "2026-12-07T18:12:42Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "12cdcd567df25ed7861a",
+          "source": "web",
+          "type": "change",
+          "key": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50#25292.0",
+          "source_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
+          "timestamp": null,
+          "observed_at": "2026-12-07T19:11:03Z",
+          "data": {
+            "change": "added",
+            "label": "Representation of the People Bill: Committee stage (Lords)",
+            "item_type": "record",
+            "summary": "added: Representation of the People Bill: Committee stage (Lords)",
+            "after": {
+              "title": "Representation of the People Bill: Committee stage (Lords)",
+              "summary": "The Representation of the People Bill reached Committee stage in the Lords; it started in the Commons. UK Parliament bills service.",
+              "link": "https://bills.parliament.uk/bills/4080",
+              "published_at": "2026-12-07T18:12:42Z",
+              "step": 25292.0
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
+            "content_type": "application/json",
+            "elapsed_ms": 1671,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "exists(currentStage.description)"
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "stage=currentStage.description",
+                  "title=shortTitle + \": \" + replace(stage, \"^Royal Assent$\", \"Royal Assent, now law\") + \" (\" + default(currentStage.house, currentHouse) + \")\"",
+                  "summary=\"The \" + shortTitle + \" reached \" + stage + \" in the \" + default(currentStage.house, currentHouse) + \"; it started in the \" + originatingHouse + \". UK Parliament bills service.\"",
+                  "link=\"https://bills.parliament.uk/bills/\" + billId",
+                  "published_at=date(lastUpdate)",
+                  "step=\"\" + billId + \" \" + currentStage.id"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "step"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "step",
+                "namespace": "uk-bills",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://bills.parliament.uk/bills/4080"
+    },
+    {
       "id": "d910f47071088f071f49",
       "title": "Powers of Attorney Bill: 2nd reading (Commons)",
       "content_text": "The Powers of Attorney Bill reached 2nd reading in the Commons; it started in the Commons. UK Parliament bills service.",
@@ -9115,98 +9207,6 @@
         }
       },
       "url": "https://bills.parliament.uk/bills/4142"
-    },
-    {
-      "id": "16fc0a7eb012b14ce09f",
-      "title": "Perinatal Mental Health Assessments Bill: 2nd reading (Commons)",
-      "content_text": "The Perinatal Mental Health Assessments Bill reached 2nd reading in the Commons; it started in the Commons. UK Parliament bills service.",
-      "date_published": "2026-11-19T16:13:25Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "16fc0a7eb012b14ce09f",
-          "source": "web",
-          "type": "change",
-          "key": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50#25574.0",
-          "source_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
-          "timestamp": null,
-          "observed_at": "2026-11-19T16:41:19Z",
-          "data": {
-            "change": "added",
-            "label": "Perinatal Mental Health Assessments Bill: 2nd reading (Commons)",
-            "item_type": "record",
-            "summary": "added: Perinatal Mental Health Assessments Bill: 2nd reading (Commons)",
-            "after": {
-              "title": "Perinatal Mental Health Assessments Bill: 2nd reading (Commons)",
-              "summary": "The Perinatal Mental Health Assessments Bill reached 2nd reading in the Commons; it started in the Commons. UK Parliament bills service.",
-              "link": "https://bills.parliament.uk/bills/4312",
-              "published_at": "2026-11-19T16:13:25Z",
-              "step": 25574.0
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
-            "content_type": "application/json",
-            "elapsed_ms": 47,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "filter",
-              "version": "0.10.62",
-              "args": {
-                "expr": "exists(currentStage.description)"
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "stage=currentStage.description",
-                  "title=shortTitle + \": \" + replace(stage, \"^Royal Assent$\", \"Royal Assent, now law\") + \" (\" + default(currentStage.house, currentHouse) + \")\"",
-                  "summary=\"The \" + shortTitle + \" reached \" + stage + \" in the \" + default(currentStage.house, currentHouse) + \"; it started in the \" + originatingHouse + \". UK Parliament bills service.\"",
-                  "link=\"https://bills.parliament.uk/bills/\" + billId",
-                  "published_at=date(lastUpdate)",
-                  "step=\"\" + billId + \" \" + currentStage.id"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "step"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "step",
-                "namespace": "uk-bills",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://bills.parliament.uk/bills/4312"
     }
   ]
 }
