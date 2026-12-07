@@ -1,13 +1,106 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Security advisories (CERT-EU, JPCERT/CC, Canada)",
-  "home_page_url": "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf",
+  "home_page_url": "https://cert.europa.eu/publications/security-advisories-rss",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "84b104e93808a380e2b0",
+      "title": "CERT-EU: 2026-023: Critical Zero-Day Vulnerability in Microsoft Exchange Server",
+      "content_text": "On 6 December 2026, Microsoft published a security advisory for a vulnerability affecting Exchange Server Outlook Web Access (OWA), tracked as CVE-2026-145693, which can lead to arbitrary JavaScript being executed in the user's browser context.\nNo permanent security update is currently available; Microsoft states that it will release one for Exchange Server Subscription Edition (SE).\nCERT-EU strongly recommends immediately verifying that the Microsoft mitigation is applied on all on-premise…",
+      "date_published": "2026-12-07T15:16:17Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "84b104e93808a380e2b0",
+          "source": "rss",
+          "type": "change",
+          "key": "https://cert.europa.eu/publications/security-advisories-10960",
+          "source_url": "https://cert.europa.eu/publications/security-advisories-rss",
+          "timestamp": null,
+          "observed_at": "2026-12-07T15:10:47Z",
+          "data": {
+            "change": "added",
+            "label": "CERT-EU: 2026-023: Critical Zero-Day Vulnerability in Microsoft Exchange Server",
+            "item_type": "entry",
+            "summary": "added: CERT-EU: 2026-023: Critical Zero-Day Vulnerability in Microsoft Exchange Server",
+            "after": {
+              "title": "CERT-EU: 2026-023: Critical Zero-Day Vulnerability in Microsoft Exchange Server",
+              "link": "https://cert.europa.eu/publications/security-advisories/2026-023/",
+              "id": "https://cert.europa.eu/publications/security-advisories-10960",
+              "author": null,
+              "published_at": "2026-12-07T15:16:17Z",
+              "updated_at": "2026-12-07T15:16:17Z",
+              "summary": "On 6 December 2026, Microsoft published a security advisory for a vulnerability affecting Exchange Server Outlook Web Access (OWA), tracked as CVE-2026-145693, which can lead to arbitrary JavaScript being executed in the user's browser context.\nNo permanent security update is currently available; Microsoft states that it will release one for Exchange Server Subscription Edition (SE).\nCERT-EU strongly recommends immediately verifying that the Microsoft mitigation is applied on all on-premise Exchange Server SE instances hosting OWA, and installing the security update as soon as it is released.",
+              "categories": [],
+              "feed": {
+                "title": "Latest publications of type Security Advisories",
+                "url": "https://cert.europa.eu/publications/security-advisories/",
+                "feed_url": "https://cert.europa.eu/publications/security-advisories-rss"
+              },
+              "agency": "CERT-EU"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://cert.europa.eu/publications/security-advisories-rss",
+            "elapsed_ms": 742,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (title matches \"\\\\(AV\\\\d+-\\\\d+\\\\)\")"
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "agency=replace(source_url, \"^https?://(?:www\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "agency=replace(replace(replace(agency, \"^cert\\\\.europa\\\\.eu$\", \"CERT-EU\"), \"^jpcert\\\\.or\\\\.jp$\", \"JPCERT/CC\"), \"^cyber\\\\.gc\\\\.ca$\", \"Canadian Centre for Cyber Security\")",
+                  "title=agency + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "security-advisories",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-023/"
+    },
     {
       "id": "6563f98650cf1656b97d",
       "title": "JPCERT/CC: Security Alert: Alert Regarding OS Command Injection Vulnerability (CVE-2026-125615) in Movable Type",
