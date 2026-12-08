@@ -1,13 +1,116 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Central bank interest rate decisions",
-  "home_page_url": "https://www.rbi.org.in/pressreleases_rss.xml",
+  "home_page_url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "322e030da76e18041528",
+      "title": "Reserve Bank of Australia rate decision: Statement by the Monetary Policy Board: Monetary Policy Decision",
+      "content_text": "At its meeting today, the Board decided to leave the cash rate target unchanged at 4.85 per cent.",
+      "date_published": "2026-12-08T04:30:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "322e030da76e18041528",
+          "source": "rss",
+          "type": "change",
+          "key": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+          "source_url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-08T03:31:50Z",
+          "data": {
+            "change": "added",
+            "label": "Reserve Bank of Australia rate decision: Statement by the Monetary Policy Board: Monetary Policy Decision",
+            "item_type": "entry",
+            "summary": "added: Reserve Bank of Australia rate decision: Statement by the Monetary Policy Board: Monetary Policy Decision",
+            "after": {
+              "title": "Reserve Bank of Australia rate decision: Statement by the Monetary Policy Board: Monetary Policy Decision",
+              "link": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "id": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html",
+              "author": null,
+              "published_at": "2026-12-08T04:30:00Z",
+              "updated_at": "2026-12-08T04:30:00Z",
+              "summary": "At its meeting today, the Board decided to leave the cash rate target unchanged at 4.85 per cent.",
+              "categories": [],
+              "feed": {
+                "title": "Reserve Bank of Australia | Media Releases",
+                "url": "https://www.rba.gov.au/rss/index.html",
+                "feed_url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml"
+              },
+              "bank": "Reserve Bank of Australia"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+            "elapsed_ms": 1040,
+            "not_modified": false,
+            "method": "rss10"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "title matches \"(?i)FOMC statement|monetary policy decision|bank rate|statement on monetary policy|policy (interest )?rate|monetary policy statement|resolution of the monetary policy committee|changes to the (key )?(interest )?rates\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "bank=replace(source_url, \"^https?://(?:www\\\\d?\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "bank=replace(replace(replace(replace(bank, \"^federalreserve\\\\.gov$\", \"Federal Reserve\"), \"^ecb\\\\.europa\\\\.eu$\", \"ECB\"), \"^bankofengland\\\\.co\\\\.uk$\", \"Bank of England\"), \"^boj\\\\.or\\\\.jp$\", \"Bank of Japan\")",
+                  "bank=replace(replace(replace(bank, \"^bankofcanada\\\\.ca$\", \"Bank of Canada\"), \"^rba\\\\.gov\\\\.au$\", \"Reserve Bank of Australia\"), \"^rbi\\\\.org\\\\.in$\", \"Reserve Bank of India\")",
+                  "title=bank + \" rate decision: \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "rate-decisions",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.rba.gov.au/media-releases/2026/mr-26-33.html"
+    },
     {
       "id": "08c9ec3202005760a718",
       "title": "Reserve Bank of India rate decision: Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
