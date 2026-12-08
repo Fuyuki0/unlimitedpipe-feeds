@@ -9,6 +9,98 @@
   },
   "items": [
     {
+      "id": "fa56677604920e09b6ff",
+      "title": "Social Housing Bill [HL]: Report stage (Commons)",
+      "content_text": "The Social Housing Bill [HL] reached Report stage in the Commons; it started in the Lords. UK Parliament bills service.",
+      "date_published": "2026-12-08T02:32:14Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "fa56677604920e09b6ff",
+          "source": "web",
+          "type": "change",
+          "key": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50#25422.0",
+          "source_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
+          "timestamp": null,
+          "observed_at": "2026-12-08T03:02:52Z",
+          "data": {
+            "change": "added",
+            "label": "Social Housing Bill [HL]: Report stage (Commons)",
+            "item_type": "record",
+            "summary": "added: Social Housing Bill [HL]: Report stage (Commons)",
+            "after": {
+              "title": "Social Housing Bill [HL]: Report stage (Commons)",
+              "summary": "The Social Housing Bill [HL] reached Report stage in the Commons; it started in the Lords. UK Parliament bills service.",
+              "link": "https://bills.parliament.uk/bills/4126",
+              "published_at": "2026-12-08T02:32:14Z",
+              "step": 25422.0
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
+            "content_type": "application/json",
+            "elapsed_ms": 200,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "exists(currentStage.description)"
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "stage=currentStage.description",
+                  "title=shortTitle + \": \" + replace(stage, \"^Royal Assent$\", \"Royal Assent, now law\") + \" (\" + default(currentStage.house, currentHouse) + \")\"",
+                  "summary=\"The \" + shortTitle + \" reached \" + stage + \" in the \" + default(currentStage.house, currentHouse) + \"; it started in the \" + originatingHouse + \". UK Parliament bills service.\"",
+                  "link=\"https://bills.parliament.uk/bills/\" + billId",
+                  "published_at=date(lastUpdate)",
+                  "step=\"\" + billId + \" \" + currentStage.id"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "step"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "step",
+                "namespace": "uk-bills",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://bills.parliament.uk/bills/4126"
+    },
+    {
       "id": "12cdcd567df25ed7861a",
       "title": "Representation of the People Bill: Committee stage (Lords)",
       "content_text": "The Representation of the People Bill reached Committee stage in the Lords; it started in the Commons. UK Parliament bills service.",
@@ -9115,98 +9207,6 @@
         }
       },
       "url": "https://bills.parliament.uk/bills/4148"
-    },
-    {
-      "id": "c9fdac7880a54a44de09",
-      "title": "Creative Education Access Bill [HL]: Committee stage (Lords)",
-      "content_text": "The Creative Education Access Bill [HL] reached Committee stage in the Lords; it started in the Lords. UK Parliament bills service.",
-      "date_published": "2026-11-19T16:27:38Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "c9fdac7880a54a44de09",
-          "source": "web",
-          "type": "change",
-          "key": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50#25492.0",
-          "source_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
-          "timestamp": null,
-          "observed_at": "2026-11-19T16:41:19Z",
-          "data": {
-            "change": "added",
-            "label": "Creative Education Access Bill [HL]: Committee stage (Lords)",
-            "item_type": "record",
-            "summary": "added: Creative Education Access Bill [HL]: Committee stage (Lords)",
-            "after": {
-              "title": "Creative Education Access Bill [HL]: Committee stage (Lords)",
-              "summary": "The Creative Education Access Bill [HL] reached Committee stage in the Lords; it started in the Lords. UK Parliament bills service.",
-              "link": "https://bills.parliament.uk/bills/4142",
-              "published_at": "2026-11-19T16:27:38Z",
-              "step": 25492.0
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://bills-api.parliament.uk/api/v1/Bills?SortOrder=DateUpdatedDescending&take=50",
-            "content_type": "application/json",
-            "elapsed_ms": 47,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "filter",
-              "version": "0.10.62",
-              "args": {
-                "expr": "exists(currentStage.description)"
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "stage=currentStage.description",
-                  "title=shortTitle + \": \" + replace(stage, \"^Royal Assent$\", \"Royal Assent, now law\") + \" (\" + default(currentStage.house, currentHouse) + \")\"",
-                  "summary=\"The \" + shortTitle + \" reached \" + stage + \" in the \" + default(currentStage.house, currentHouse) + \"; it started in the \" + originatingHouse + \". UK Parliament bills service.\"",
-                  "link=\"https://bills.parliament.uk/bills/\" + billId",
-                  "published_at=date(lastUpdate)",
-                  "step=\"\" + billId + \" \" + currentStage.id"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "step"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "step",
-                "namespace": "uk-bills",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://bills.parliament.uk/bills/4142"
     }
   ]
 }
