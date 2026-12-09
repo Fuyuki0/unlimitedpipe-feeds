@@ -1,13 +1,106 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Security advisories (CERT-EU, JPCERT/CC, Canada)",
-  "home_page_url": "https://www.jpcert.or.jp/english/rss/jpcert-en.rdf",
+  "home_page_url": "https://cert.europa.eu/publications/security-advisories-rss",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "ea54e1530a54d7fbb5dd",
+      "title": "CERT-EU: 2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
+      "content_text": "On 8 December 2026, Microsoft released security updates addressing two critical vulnerabilities affecting web servers running Microsoft Internet Information Services (IIS):\n- CVE-2026-142748 (dubbed NemesIIS), a critical remote code execution vulnerability in ASP.NET on .NET Framework\n- CVE-2026-145705 (dubbed iis2bleed), a high severity information disclosure vulnerability in HTTP.sys that can leak \"web.config\" contents.\nWhen Microsoft published its advisory, CVE-2026-142748 was not known to…",
+      "date_published": "2026-12-09T10:16:02Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "ea54e1530a54d7fbb5dd",
+          "source": "rss",
+          "type": "change",
+          "key": "https://cert.europa.eu/publications/security-advisories-10961",
+          "source_url": "https://cert.europa.eu/publications/security-advisories-rss",
+          "timestamp": null,
+          "observed_at": "2026-12-09T09:58:51Z",
+          "data": {
+            "change": "added",
+            "label": "CERT-EU: 2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
+            "item_type": "entry",
+            "summary": "added: CERT-EU: 2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
+            "after": {
+              "title": "CERT-EU: 2026-024: Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
+              "link": "https://cert.europa.eu/publications/security-advisories/2026-024/",
+              "id": "https://cert.europa.eu/publications/security-advisories-10961",
+              "author": null,
+              "published_at": "2026-12-09T10:16:02Z",
+              "updated_at": "2026-12-09T10:16:02Z",
+              "summary": "On 8 December 2026, Microsoft released security updates addressing two critical vulnerabilities affecting web servers running Microsoft Internet Information Services (IIS):\n- CVE-2026-142748 (dubbed NemesIIS), a critical remote code execution vulnerability in ASP.NET on .NET Framework\n- CVE-2026-145705 (dubbed iis2bleed), a high severity information disclosure vulnerability in HTTP.sys that can leak \"web.config\" contents.\nWhen Microsoft published its advisory, CVE-2026-142748 was not known to be exploited. Searchlight Cyber, which discovered the vulnerability, has since reported that a proof-of-concept exploit was published by VulnCheck and that GreyNoise recorded in-the-wild exploitation.\nCERT-EU strongly recommends applying both the .NET Framework and the Windows security updates as soon as possible, prioritising internet-facing IIS servers, then checking for compromise and rotating machine keys and other secrets where exposure cannot be excluded.",
+              "categories": [],
+              "feed": {
+                "title": "Latest publications of type Security Advisories",
+                "url": "https://cert.europa.eu/publications/security-advisories/",
+                "feed_url": "https://cert.europa.eu/publications/security-advisories-rss"
+              },
+              "agency": "CERT-EU"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://cert.europa.eu/publications/security-advisories-rss",
+            "elapsed_ms": 887,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (title matches \"\\\\(AV\\\\d+-\\\\d+\\\\)\")"
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "agency=replace(source_url, \"^https?://(?:www\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "agency=replace(replace(replace(agency, \"^cert\\\\.europa\\\\.eu$\", \"CERT-EU\"), \"^jpcert\\\\.or\\\\.jp$\", \"JPCERT/CC\"), \"^cyber\\\\.gc\\\\.ca$\", \"Canadian Centre for Cyber Security\")",
+                  "title=agency + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "security-advisories",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024/"
+    },
     {
       "id": "49101f7f108fcb81150d",
       "title": "JPCERT/CC: Security Alert: Alert Regarding Vulnerabilities in Adobe Acrobat and Reader (APSB26-204)",
