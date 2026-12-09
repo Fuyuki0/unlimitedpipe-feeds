@@ -1,13 +1,121 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Central bank interest rate decisions",
-  "home_page_url": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+  "home_page_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "053825f0f592054a99e0",
+      "title": "Federal Reserve rate decision: Federal Reserve issues FOMC statement",
+      "content_text": "Federal Reserve issues FOMC statement",
+      "date_published": "2026-12-09T19:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "053825f0f592054a99e0",
+          "source": "rss",
+          "type": "change",
+          "key": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+          "source_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-09T19:05:19Z",
+          "data": {
+            "change": "added",
+            "label": "Federal Reserve rate decision: Federal Reserve issues FOMC statement",
+            "item_type": "entry",
+            "summary": "added: Federal Reserve rate decision: Federal Reserve issues FOMC statement",
+            "after": {
+              "title": "Federal Reserve rate decision: Federal Reserve issues FOMC statement",
+              "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "id": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+              "author": null,
+              "published_at": "2026-12-09T19:00:00Z",
+              "updated_at": "2026-12-09T19:00:00Z",
+              "summary": "Federal Reserve issues FOMC statement",
+              "categories": [
+                "Monetary Policy"
+              ],
+              "feed": {
+                "title": "FRB: Press Release - Monetary Policy",
+                "url": "https://www.federalreserve.gov/feeds/feeds.htm",
+                "feed_url": "https://www.federalreserve.gov/feeds/press_monetary.xml"
+              },
+              "bank": "Federal Reserve"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.federalreserve.gov/feeds/press_monetary.xml",
+            "elapsed_ms": 68,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "title matches \"(?i)FOMC statement|monetary policy decision|bank rate|statement on monetary policy|policy (interest )?rate|monetary policy statement|resolution of the monetary policy committee|changes to the (key )?(interest )?rates\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "bank=replace(source_url, \"^https?://(?:www\\\\d?\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "bank=replace(replace(replace(replace(bank, \"^federalreserve\\\\.gov$\", \"Federal Reserve\"), \"^ecb\\\\.europa\\\\.eu$\", \"ECB\"), \"^bankofengland\\\\.co\\\\.uk$\", \"Bank of England\"), \"^boj\\\\.or\\\\.jp$\", \"Bank of Japan\")",
+                  "bank=replace(replace(replace(bank, \"^bankofcanada\\\\.ca$\", \"Bank of Canada\"), \"^rba\\\\.gov\\\\.au$\", \"Reserve Bank of Australia\"), \"^rbi\\\\.org\\\\.in$\", \"Reserve Bank of India\")",
+                  "title=bank + \" rate decision: \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "rate-decisions",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+      "tags": [
+        "Monetary Policy"
+      ]
+    },
     {
       "id": "bbb7196f599ec4ffe916",
       "title": "Bank of Canada rate decision: Bank of Canada raises the policy rate by 25 basis points to 2¾%",
