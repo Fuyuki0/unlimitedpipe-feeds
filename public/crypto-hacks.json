@@ -9,6 +9,115 @@
   },
   "items": [
     {
+      "id": "c8709b057ff83fa8874b",
+      "title": "DorkFi: $9.2K lost (frontend & infrastructure)",
+      "content_text": "Key Leaked via Infrastructure. Target: DeFi Protocol. From DefiLlama's list of hacks.",
+      "date_published": "2026-12-07T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "c8709b057ff83fa8874b",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.llama.fi/hacks#DorkFi 1796601600",
+          "source_url": "https://api.llama.fi/hacks",
+          "timestamp": null,
+          "observed_at": "2026-12-09T03:26:11Z",
+          "data": {
+            "change": "added",
+            "label": "DorkFi: $9.2K lost (frontend & infrastructure)",
+            "item_type": "record",
+            "summary": "added: DorkFi: $9.2K lost (frontend & infrastructure)",
+            "after": {
+              "title": "DorkFi: $9.2K lost (frontend & infrastructure)",
+              "summary": "Key Leaked via Infrastructure. Target: DeFi Protocol. From DefiLlama's list of hacks.",
+              "published_at": "2026-12-07T00:00:00Z",
+              "link": "https://defillama.com/hacks",
+              "id": "DorkFi 1796601600",
+              "chain": [
+                "Algorand"
+              ],
+              "amount": 9250
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.llama.fi/hacks",
+            "content_type": "application/json",
+            "elapsed_ms": 38,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "date"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "limit",
+              "version": "0.10.62",
+              "args": {
+                "count": 50
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "lost=\"$\" + short(amount)",
+                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
+                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
+                  "summary=default(technique + \". \", \"\") + default(\"Target: \" + targetType + \". \", \"\") + \"From DefiLlama's list of hacks.\"",
+                  "published_at=date(date)",
+                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
+                  "id=name + \" \" + date"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title=title|untold",
+                  "summary",
+                  "published_at",
+                  "link",
+                  "id",
+                  "chain",
+                  "amount"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "crypto-hacks",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://defillama.com/hacks"
+    },
+    {
       "id": "36ddf6d995edc1649701",
       "title": "MSTFinance: $2.6M lost (protocol logic)",
       "content_text": "Swap Logic Flaw. From DefiLlama's list of hacks.",
@@ -10754,115 +10863,6 @@
               "id": "Ledger (Supply Chain) 1791504000",
               "chain": null,
               "amount": 93000000
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.llama.fi/hacks",
-            "content_type": "application/json",
-            "elapsed_ms": 33,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "date"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "limit",
-              "version": "0.10.62",
-              "args": {
-                "count": 50
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "lost=\"$\" + short(amount)",
-                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
-                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
-                  "summary=default(technique + \". \", \"\") + default(\"Target: \" + targetType + \". \", \"\") + \"From DefiLlama's list of hacks.\"",
-                  "published_at=date(date)",
-                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
-                  "id=name + \" \" + date"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title=title|untold",
-                  "summary",
-                  "published_at",
-                  "link",
-                  "id",
-                  "chain",
-                  "amount"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "id",
-                "namespace": "crypto-hacks",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://defillama.com/hacks"
-    },
-    {
-      "id": "ffd0615b57f8e1da1f56",
-      "title": "BitBay: $14.8K lost (protocol logic)",
-      "content_text": "Withdrawal Logic Flaw. Target: DeFi Protocol. From DefiLlama's list of hacks.",
-      "date_published": "2026-10-08T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "ffd0615b57f8e1da1f56",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.llama.fi/hacks#BitBay 1791417600",
-          "source_url": "https://api.llama.fi/hacks",
-          "timestamp": null,
-          "observed_at": "2026-11-05T09:54:11Z",
-          "data": {
-            "change": "added",
-            "label": "BitBay: $14.8K lost (protocol logic)",
-            "item_type": "record",
-            "summary": "added: BitBay: $14.8K lost (protocol logic)",
-            "after": {
-              "title": "BitBay: $14.8K lost (protocol logic)",
-              "summary": "Withdrawal Logic Flaw. Target: DeFi Protocol. From DefiLlama's list of hacks.",
-              "published_at": "2026-10-08T00:00:00Z",
-              "link": "https://defillama.com/hacks",
-              "id": "BitBay 1791417600",
-              "chain": [
-                "Polygon"
-              ],
-              "amount": 14838.47
             }
           },
           "metadata": {
