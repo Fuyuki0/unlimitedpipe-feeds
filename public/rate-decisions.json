@@ -1,13 +1,116 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Central bank interest rate decisions",
-  "home_page_url": "https://www.rba.gov.au/rss/rss-cb-media-releases.xml",
+  "home_page_url": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "bbb7196f599ec4ffe916",
+      "title": "Bank of Canada rate decision: Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+      "content_text": "The Bank of Canada today increased its target for the overnight rate by 25 basis points to 2.75%, with the Bank Rate at 3% and the deposit rate at 2.70%.",
+      "date_published": "2026-12-09T09:47:11Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "bbb7196f599ec4ffe916",
+          "source": "rss",
+          "type": "change",
+          "key": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+          "source_url": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+          "timestamp": null,
+          "observed_at": "2026-12-09T15:06:30Z",
+          "data": {
+            "change": "added",
+            "label": "Bank of Canada rate decision: Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+            "item_type": "entry",
+            "summary": "added: Bank of Canada rate decision: Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+            "after": {
+              "title": "Bank of Canada rate decision: Bank of Canada raises the policy rate by 25 basis points to 2¾%",
+              "link": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+              "id": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/",
+              "author": null,
+              "published_at": "2026-12-09T09:47:11Z",
+              "updated_at": "2026-12-09T09:47:11Z",
+              "summary": "The Bank of Canada today increased its target for the overnight rate by 25 basis points to 2.75%, with the Bank Rate at 3% and the deposit rate at 2.70%.",
+              "categories": [],
+              "feed": {
+                "title": "Press Releases - Bank of Canada",
+                "url": "https://www.bankofcanada.ca/rss-feeds/",
+                "feed_url": "https://www.bankofcanada.ca/content_type/press-releases/feed/"
+              },
+              "bank": "Bank of Canada"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.bankofcanada.ca/content_type/press-releases/feed/",
+            "elapsed_ms": 125,
+            "not_modified": false,
+            "method": "rss10"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "title matches \"(?i)FOMC statement|monetary policy decision|bank rate|statement on monetary policy|policy (interest )?rate|monetary policy statement|resolution of the monetary policy committee|changes to the (key )?(interest )?rates\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "bank=replace(source_url, \"^https?://(?:www\\\\d?\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "bank=replace(replace(replace(replace(bank, \"^federalreserve\\\\.gov$\", \"Federal Reserve\"), \"^ecb\\\\.europa\\\\.eu$\", \"ECB\"), \"^bankofengland\\\\.co\\\\.uk$\", \"Bank of England\"), \"^boj\\\\.or\\\\.jp$\", \"Bank of Japan\")",
+                  "bank=replace(replace(replace(bank, \"^bankofcanada\\\\.ca$\", \"Bank of Canada\"), \"^rba\\\\.gov\\\\.au$\", \"Reserve Bank of Australia\"), \"^rbi\\\\.org\\\\.in$\", \"Reserve Bank of India\")",
+                  "title=bank + \" rate decision: \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "rate-decisions",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/"
+    },
     {
       "id": "322e030da76e18041528",
       "title": "Reserve Bank of Australia rate decision: Statement by the Monetary Policy Board: Monetary Policy Decision",
