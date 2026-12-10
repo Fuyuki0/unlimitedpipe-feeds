@@ -9,6 +9,103 @@
   },
   "items": [
     {
+      "id": "6247888da3079315ca11",
+      "title": "New law: Pit River Land Transfer Act of 2026 (Public Law Star Print ordered on report 119-147.)",
+      "content_text": "H.R. 2400 of the 119th Congress became Public Law Star Print ordered on report 119-147. on 2026-12-09.",
+      "date_published": "2026-12-09T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "6247888da3079315ca11",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.congress.gov/v3/law/119?format=json&limit=50#Star Print ordered on report 119-147.",
+          "source_url": "https://api.congress.gov/v3/law/119?format=json&limit=50",
+          "timestamp": null,
+          "observed_at": "2026-12-10T13:21:20Z",
+          "data": {
+            "change": "added",
+            "label": "New law: Pit River Land Transfer Act of 2026 (Public Law Star Print ordered on report 119-147.)",
+            "item_type": "record",
+            "summary": "added: New law: Pit River Land Transfer Act of 2026 (Public Law Star Print ordered on report 119-147.)",
+            "after": {
+              "title": "New law: Pit River Land Transfer Act of 2026 (Public Law Star Print ordered on report 119-147.)",
+              "summary": "H.R. 2400 of the 119th Congress became Public Law Star Print ordered on report 119-147. on 2026-12-09.",
+              "link": "https://www.congress.gov/bill/119th-congress/house-bill/2400",
+              "published_at": "2026-12-09T00:00:00Z",
+              "law": "Star Print ordered on report 119-147."
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.congress.gov/v3/law/119?format=json&limit=50",
+            "content_type": "application/json",
+            "elapsed_ms": 93,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "law=replace(latestAction.text, \"^.*No: ([0-9-]+).*$\", \"\\\\1\")",
+                  "nth=replace(replace(replace(congress + \"th\", \"^((?:\\\\d*[02-9])?)1th$\", \"\\\\g<1>1st\"), \"^((?:\\\\d*[02-9])?)2th$\", \"\\\\g<1>2nd\"), \"^((?:\\\\d*[02-9])?)3th$\", \"\\\\g<1>3rd\")",
+                  "kind=replace(replace(replace(replace(type, \"^HR$\", \"house-bill\"), \"^S$\", \"senate-bill\"), \"^HJRES$\", \"house-joint-resolution\"), \"^SJRES$\", \"senate-joint-resolution\")",
+                  "code=replace(replace(replace(replace(type, \"^HR$\", \"H.R.\"), \"^S$\", \"S.\"), \"^HJRES$\", \"H.J.Res.\"), \"^SJRES$\", \"S.J.Res.\")",
+                  "title=\"New law: \" + title + \" (Public Law \" + law + \")\"",
+                  "summary=code + \" \" + number + \" of the \" + nth + \" Congress became Public Law \" + law + \" on \" + latestAction.actionDate + \".\"",
+                  "link=\"https://www.congress.gov/bill/\" + nth + \"-congress/\" + kind + \"/\" + number",
+                  "published_at=latestAction.actionDate + \"T00:00:00Z\""
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "law"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "law",
+                "namespace": "us-new-laws",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.congress.gov/bill/119th-congress/house-bill/2400"
+    },
+    {
       "id": "6ce159b92f40cde95888",
       "title": "New law: Bipartisan American Affordability and Jobs Act of 2026 (Public Law 119-155)",
       "content_text": "H.R. 2347 of the 119th Congress became Public Law 119-155 on 2026-12-03.",
