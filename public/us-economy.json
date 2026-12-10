@@ -1,13 +1,114 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "US economic data releases",
-  "home_page_url": "https://www.census.gov/economic-indicators/indicator.xml",
+  "home_page_url": "https://www.dol.gov/rss/releases.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "0d53c43a8f957d3cc884",
+      "title": "Labor Department: Unemployment Insurance Weekly Claims Report",
+      "content_text": "In the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000, an increase of 12,000 from the previous week's unrevised level of 181,000. The 4-week moving average was 191,750, a decrease of 2,250 from the previous week's unrevised average of 194,000.",
+      "date_published": "2026-12-10T12:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "0d53c43a8f957d3cc884",
+          "source": "rss",
+          "type": "change",
+          "key": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
+          "source_url": "https://www.dol.gov/rss/releases.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-10T20:39:23Z",
+          "data": {
+            "change": "added",
+            "label": "Labor Department: Unemployment Insurance Weekly Claims Report",
+            "item_type": "entry",
+            "summary": "added: Labor Department: Unemployment Insurance Weekly Claims Report",
+            "after": {
+              "title": "Labor Department: Unemployment Insurance Weekly Claims Report",
+              "link": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
+              "id": "http://www.dol.gov/newsroom/releases/eta/eta20261210",
+              "author": "",
+              "published_at": "2026-12-10T12:00:00Z",
+              "updated_at": "2026-12-10T12:00:00Z",
+              "summary": "In the week ending December 5, the advance figure for seasonally adjusted initial claims was 193,000, an increase of 12,000 from the previous week's unrevised level of 181,000. The 4-week moving average was 191,750, a decrease of 2,250 from the previous week's unrevised average of 194,000.",
+              "categories": [],
+              "feed": {
+                "title": "DOL News Releases and Briefs",
+                "url": "http://www.dol.gov/",
+                "feed_url": "https://www.dol.gov/rss/releases.xml"
+              },
+              "agency": "Labor Department"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.dol.gov/rss/releases.xml",
+            "elapsed_ms": 91,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (source_url contains \"dol.gov\") or title matches \"(?i)weekly claims|employment situation|job openings\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "agency=replace(replace(replace(source_url, \"^.*bea\\\\.gov.*$\", \"BEA\"), \"^.*census\\\\.gov.*$\", \"Census Bureau\"), \"^.*dol\\\\.gov.*$\", \"Labor Department\")",
+                  "title=agency + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "us-economy",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "http://www.dol.gov/newsroom/releases/eta/eta20261210"
+    },
     {
       "id": "ce8ae325a9c59fa1f462",
       "title": "Census Bureau: Quarterly Financial Report - Retail",
