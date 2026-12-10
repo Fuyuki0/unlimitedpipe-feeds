@@ -1,13 +1,114 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "US economic data releases",
-  "home_page_url": "https://apps.bea.gov/rss/rss.xml",
+  "home_page_url": "https://www.census.gov/economic-indicators/indicator.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "ce8ae325a9c59fa1f462",
+      "title": "Census Bureau: Quarterly Financial Report - Retail",
+      "content_text": "Not seasonally adjusted after-tax profits for retail corporations with assets of $50 million and over were $59.5 billion for the third quarter 2026 (the 3 months ending October 31, 2026), down $53.6 (+/- 0.8) billion from second quarter 2026 (the 3 months ending July 31, 2026).\n3rd Qtr 2026: -53.6 Billions of Dollars\n2nd Qtr 2026 (r): +47.6 Billions of Dollars",
+      "date_published": "2026-12-07T15:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "ce8ae325a9c59fa1f462",
+          "source": "rss",
+          "type": "change",
+          "key": "qfr_retail",
+          "source_url": "https://www.census.gov/economic-indicators/indicator.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-10T15:23:40Z",
+          "data": {
+            "change": "added",
+            "label": "Census Bureau: Quarterly Financial Report - Retail",
+            "item_type": "entry",
+            "summary": "added: Census Bureau: Quarterly Financial Report - Retail",
+            "after": {
+              "title": "Census Bureau: Quarterly Financial Report - Retail",
+              "link": "https://www.census.gov/econ/qfr/",
+              "id": "qfr_retail",
+              "author": null,
+              "published_at": "2026-12-07T15:00:00Z",
+              "updated_at": "2026-12-07T15:00:00Z",
+              "summary": "Not seasonally adjusted after-tax profits for retail corporations with assets of $50 million and over were $59.5 billion for the third quarter 2026 (the 3 months ending October 31, 2026), down $53.6 (+/- 0.8) billion from second quarter 2026 (the 3 months ending July 31, 2026).\n3rd Qtr 2026: -53.6 Billions of Dollars\n2nd Qtr 2026 (r): +47.6 Billions of Dollars",
+              "categories": [],
+              "feed": {
+                "title": "U.S. Census Bureau Economic Briefing Room",
+                "url": "https://www.census.gov/economic-indicators/",
+                "feed_url": "https://www.census.gov/economic-indicators/indicator.xml"
+              },
+              "agency": "Census Bureau"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.census.gov/economic-indicators/indicator.xml",
+            "elapsed_ms": 50,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (source_url contains \"dol.gov\") or title matches \"(?i)weekly claims|employment situation|job openings\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "agency=replace(replace(replace(source_url, \"^.*bea\\\\.gov.*$\", \"BEA\"), \"^.*census\\\\.gov.*$\", \"Census Bureau\"), \"^.*dol\\\\.gov.*$\", \"Labor Department\")",
+                  "title=agency + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "us-economy",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.census.gov/econ/qfr/"
+    },
     {
       "id": "de8707fd366a54b8ac7f",
       "title": "BEA: Real Personal Consumption Expenditures by State and Real Personal Income by State, 2025",
