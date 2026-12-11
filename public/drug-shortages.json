@@ -9,6 +9,104 @@
   },
   "items": [
     {
+      "id": "6eed42b868c91701b621",
+      "title": "Drug shortage resolved: Riluzole Oral Suspension",
+      "content_text": "Drug shortage resolved for Riluzole Oral Suspension, Neurology. First posted 2024-01-26, last updated 2026-12-11 (FDA drug shortage list).",
+      "date_published": "2026-12-11T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "6eed42b868c91701b621",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Riluzole Oral Suspension | Resolved",
+          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+          "timestamp": null,
+          "observed_at": "2026-12-11T21:49:10Z",
+          "data": {
+            "change": "added",
+            "label": "Drug shortage resolved: Riluzole Oral Suspension",
+            "item_type": "record",
+            "summary": "added: Drug shortage resolved: Riluzole Oral Suspension",
+            "after": {
+              "title": "Drug shortage resolved: Riluzole Oral Suspension",
+              "summary": "Drug shortage resolved for Riluzole Oral Suspension, Neurology. First posted 2024-01-26, last updated 2026-12-11 (FDA drug shortage list).",
+              "link": "https://dps.fda.gov/drugshortages",
+              "published_at": "2026-12-11T00:00:00Z",
+              "change": "Riluzole Oral Suspension | Resolved"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+            "content_type": "application/json",
+            "elapsed_ms": 396,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
+                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
+                  "title=state + \": \" + drug",
+                  "area=default(therapeutic_category.0, \"\")",
+                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
+                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
+                  "link=\"https://dps.fda.gov/drugshortages\"",
+                  "change=drug + \" | \" + status"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "change",
+                "namespace": "drug-shortages",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://dps.fda.gov/drugshortages"
+    },
+    {
       "id": "869df53c9e5fcecb00a7",
       "title": "To be discontinued: Mupirocin Ointment",
       "content_text": "To be discontinued for Mupirocin Ointment, Anti-Infective. First posted 2026-12-10, last updated 2026-12-10 (FDA drug shortage list).",
@@ -9638,104 +9736,6 @@
               "link": "https://dps.fda.gov/drugshortages",
               "published_at": "2015-02-17T00:00:00Z",
               "change": "Cefotaxime Sodium Powder, for Solution | Current"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-            "content_type": "application/json",
-            "elapsed_ms": 254,
-            "not_modified": true,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.38"
-            },
-            {
-              "step": "map",
-              "version": "0.10.38",
-              "args": {
-                "assign": [
-                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
-                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
-                  "title=state + \": \" + drug",
-                  "area=default(therapeutic_category.0, \"\")",
-                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
-                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
-                  "link=\"https://dps.fda.gov/drugshortages\"",
-                  "change=drug + \" | \" + status"
-                ]
-              }
-            },
-            {
-              "step": "dedupe",
-              "version": "0.10.38",
-              "args": {
-                "by": [
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.38",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.38",
-              "args": {
-                "key": "change",
-                "namespace": "drug-shortages",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://dps.fda.gov/drugshortages"
-    },
-    {
-      "id": "425689e21780ce2cea50",
-      "title": "Drug shortage: Valproate Sodium Injection",
-      "content_text": "Drug shortage for Valproate Sodium Injection, Neurology. First posted 2020-12-30, last updated 2026-09-18 (FDA drug shortage list).",
-      "date_published": "2020-12-30T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "425689e21780ce2cea50",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Valproate Sodium Injection | Current",
-          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-          "timestamp": null,
-          "observed_at": "2026-10-03T08:08:03Z",
-          "data": {
-            "change": "added",
-            "label": "Drug shortage: Valproate Sodium Injection",
-            "item_type": "record",
-            "summary": "added: Drug shortage: Valproate Sodium Injection",
-            "after": {
-              "title": "Drug shortage: Valproate Sodium Injection",
-              "summary": "Drug shortage for Valproate Sodium Injection, Neurology. First posted 2020-12-30, last updated 2026-09-18 (FDA drug shortage list).",
-              "link": "https://dps.fda.gov/drugshortages",
-              "published_at": "2020-12-30T00:00:00Z",
-              "change": "Valproate Sodium Injection | Current"
             }
           },
           "metadata": {
