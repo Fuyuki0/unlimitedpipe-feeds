@@ -1,13 +1,205 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "New listings: Coinbase, Binance, OKX, Upbit",
-  "home_page_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
+  "home_page_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "691f3591107de6dad615",
+      "title": "Binance lists PREDICT (PREDICTUSDT)",
+      "content_text": "A new trading pair on Binance's public market list: PREDICTUSDT, PREDICT against USDT. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-11T10:35:09Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "691f3591107de6dad615",
+          "source": "web",
+          "type": "change",
+          "key": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false#Binance PREDICTUSDT",
+          "source_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
+          "timestamp": null,
+          "observed_at": "2026-12-11T10:35:09Z",
+          "data": {
+            "change": "added",
+            "label": "Binance lists PREDICT (PREDICTUSDT)",
+            "item_type": "record",
+            "summary": "added: Binance lists PREDICT (PREDICTUSDT)",
+            "after": {
+              "pair": "PREDICTUSDT",
+              "name": "PREDICT",
+              "quote": "USDT",
+              "listed_at": null,
+              "exchange": "Binance",
+              "title": "Binance lists PREDICT (PREDICTUSDT)",
+              "summary": "A new trading pair on Binance's public market list: PREDICTUSDT, PREDICT against USDT. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Binance PREDICTUSDT"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
+            "content_type": "application/json",
+            "elapsed_ms": 613,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false"
+    },
+    {
+      "id": "35b644d5ade821ab3e95",
+      "title": "Binance lists PREDICT (PREDICTUSDC)",
+      "content_text": "A new trading pair on Binance's public market list: PREDICTUSDC, PREDICT against USDC. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-11T10:35:09Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "35b644d5ade821ab3e95",
+          "source": "web",
+          "type": "change",
+          "key": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false#Binance PREDICTUSDC",
+          "source_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
+          "timestamp": null,
+          "observed_at": "2026-12-11T10:35:09Z",
+          "data": {
+            "change": "added",
+            "label": "Binance lists PREDICT (PREDICTUSDC)",
+            "item_type": "record",
+            "summary": "added: Binance lists PREDICT (PREDICTUSDC)",
+            "after": {
+              "pair": "PREDICTUSDC",
+              "name": "PREDICT",
+              "quote": "USDC",
+              "listed_at": null,
+              "exchange": "Binance",
+              "title": "Binance lists PREDICT (PREDICTUSDC)",
+              "summary": "A new trading pair on Binance's public market list: PREDICTUSDC, PREDICT against USDC. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Binance PREDICTUSDC"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
+            "content_type": "application/json",
+            "elapsed_ms": 613,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false"
+    },
     {
       "id": "90fbcc538eace29e0bd0",
       "title": "Removed: OKX lists NAVX (NAVX-EUR)",
@@ -8727,198 +8919,6 @@
         }
       },
       "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "efe64305f2f06651438c",
-      "title": "Binance lists EWJB (EWJBUSDT)",
-      "content_text": "A new trading pair on Binance's public market list: EWJBUSDT, EWJB against USDT. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-18T13:25:05Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "efe64305f2f06651438c",
-          "source": "web",
-          "type": "change",
-          "key": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false#Binance EWJBUSDT",
-          "source_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
-          "timestamp": null,
-          "observed_at": "2026-11-18T13:25:05Z",
-          "data": {
-            "change": "added",
-            "label": "Binance lists EWJB (EWJBUSDT)",
-            "item_type": "record",
-            "summary": "added: Binance lists EWJB (EWJBUSDT)",
-            "after": {
-              "pair": "EWJBUSDT",
-              "name": "EWJB",
-              "quote": "USDT",
-              "listed_at": null,
-              "exchange": "Binance",
-              "title": "Binance lists EWJB (EWJBUSDT)",
-              "summary": "A new trading pair on Binance's public market list: EWJBUSDT, EWJB against USDT. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Binance EWJBUSDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
-            "content_type": "application/json",
-            "elapsed_ms": 673,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false"
-    },
-    {
-      "id": "870b39f224dc71579841",
-      "title": "Binance lists EWTB (EWTBUSDT)",
-      "content_text": "A new trading pair on Binance's public market list: EWTBUSDT, EWTB against USDT. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-18T13:25:05Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "870b39f224dc71579841",
-          "source": "web",
-          "type": "change",
-          "key": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false#Binance EWTBUSDT",
-          "source_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
-          "timestamp": null,
-          "observed_at": "2026-11-18T13:25:05Z",
-          "data": {
-            "change": "added",
-            "label": "Binance lists EWTB (EWTBUSDT)",
-            "item_type": "record",
-            "summary": "added: Binance lists EWTB (EWTBUSDT)",
-            "after": {
-              "pair": "EWTBUSDT",
-              "name": "EWTB",
-              "quote": "USDT",
-              "listed_at": null,
-              "exchange": "Binance",
-              "title": "Binance lists EWTB (EWTBUSDT)",
-              "summary": "A new trading pair on Binance's public market list: EWTBUSDT, EWTB against USDT. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Binance EWTBUSDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
-            "content_type": "application/json",
-            "elapsed_ms": 673,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false"
     }
   ]
 }
