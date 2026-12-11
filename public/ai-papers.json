@@ -9,6 +9,89 @@
   },
   "items": [
     {
+      "id": "847d2ac60ec131dd1a96",
+      "title": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+      "content_text": "Concurrent LoRA fine-tuning multiplexes independent tenant sessions over a shared model, yet existing multi-LoRA systems across GPUs stall on online workloads. Pipeline parallelism leaves bubbles from heavy vocabulary projection on the final stage and varying sequence lengths, while sharded data parallelism blocks fast GPUs at layer barriers. However, because the shared backbone stays frozen and tenant adapters are independent, each GPU can run batches without synchronizing with peers.\n  We…",
+      "date_published": "2026-12-10T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "847d2ac60ec131dd1a96",
+          "source": "web",
+          "type": "change",
+          "key": "https://huggingface.co/api/daily_papers#https://huggingface.co/papers/2612.15016",
+          "source_url": "https://huggingface.co/api/daily_papers",
+          "timestamp": null,
+          "observed_at": "2026-12-11T01:33:58Z",
+          "data": {
+            "change": "added",
+            "label": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+            "item_type": "record",
+            "summary": "added: Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+            "after": {
+              "title": "Multi-LoRA Training: Synchronization Is All Devices Don't Need",
+              "summary": "Concurrent LoRA fine-tuning multiplexes independent tenant sessions over a shared model, yet existing multi-LoRA systems across GPUs stall on online workloads. Pipeline parallelism leaves bubbles from heavy vocabulary projection on the final stage and varying sequence lengths, while sharded data parallelism blocks fast GPUs at layer barriers. However, because the shared backbone stays frozen and tenant adapters are independent, each GPU can run batches without synchronizing with peers.\n  We present MintZero, an asynchronous multi-LoRA system that eliminates collective communication across GPUs. Each GPU reads base shards from peers without peer participation during compute and offloads compact adapter gradients to host shared memory after each microbatch. Any idle GPU can run any ready session's next microbatch while the host CPU runs optimizer updates asynchronously. While preserving step order per session, MintZero packs requests of varying lengths into multi-LoRA batches for bounded GPU queues and steals tail batches for idle GPUs. Across Qwen3.5-9B and Qwen3.8-27B, MintZero reaches 1.00x-1.06x FSDP2 throughput when running one session. In concurrent training, MintZero outperforms FSDP2 by up to 1.90x when requests have one sample per GPU and by up to 5.58x with fewer samples than GPUs. Across both regimes, it reaches 1.04x-1.45x the throughput of FSDP2 equipped with multi-LoRA batching and asynchronous host optimization. Removing the step barrier yields 1.08x-1.39x the concurrent throughput of ODC adapted to LoRA with overlapped host optimization. MintZero reaches 1.19x-1.29x the throughput of LoRAFusion (offline MILP) under online arrivals. Under bursty arrivals, it outperforms static GPU binding by 1.63x-1.67x and sustains 98.2% active GPU utilization.",
+              "organization": {
+                "_id": "69d05e49e99e437a3b18bebc",
+                "name": "mindlab-research",
+                "fullname": "Mind Lab",
+                "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/64303a4484f3ed1ce62a2c5a/0L3sMuvL2JGls3zUKOKYU.jpeg"
+              },
+              "link": "https://huggingface.co/papers/2612.15016",
+              "published_at": "2026-12-10T00:00:00.000Z",
+              "upvotes": 5
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://huggingface.co/api/daily_papers",
+            "content_type": "application/json",
+            "elapsed_ms": 122,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "link=\"https://huggingface.co/papers/\" + paper.id",
+                  "published_at=paper.submittedOnDailyAt",
+                  "upvotes=paper.upvotes"
+                ],
+                "drop": [
+                  "paper",
+                  "publishedAt",
+                  "thumbnail",
+                  "submittedBy",
+                  "isAuthorParticipating",
+                  "numComments"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "link",
+                "namespace": "ai-papers",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://huggingface.co/papers/2612.15016"
+    },
+    {
       "id": "37773105810a2b12d4ba",
       "title": "Palimpsest: Spatial Belief Improvement through Self-Evolving Agents",
       "content_text": "Spatial reasoning from video requires integrating partial observations across time and viewpoints. Missing objects and incorrect labels in the initial world can affect multiple answers about the same scene. We introduce Palimpsest, an agent that builds an executable spatial world before receiving any questions. The world links entity names and geometry to their supporting video observations. When an entity has weak support or a question exposes an unresolved reference, the agent revisits…",
@@ -12317,89 +12400,6 @@
         }
       },
       "url": "https://huggingface.co/papers/2612.07385"
-    },
-    {
-      "id": "775606336aa451a2bfe4",
-      "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
-      "content_text": "We present a large-scale study of agentic memory on DejaVuBench, our new benchmark of six ultra-long-horizon task suites spanning data science, financial and API workflows, operational ticketing, algorithmic optimization, and software engineering. We evaluate two forms of experience transfer: continual learning across streams of related tasks that process 6--35M new tokens per run (far exceeding a 1M-token context window), with mid-stream policy changes and irrelevant interruptions; and…",
-      "date_published": "2026-12-08T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "775606336aa451a2bfe4",
-          "source": "web",
-          "type": "change",
-          "key": "https://huggingface.co/api/daily_papers#https://huggingface.co/papers/2612.10884",
-          "source_url": "https://huggingface.co/api/daily_papers",
-          "timestamp": null,
-          "observed_at": "2026-12-08T11:41:05Z",
-          "data": {
-            "change": "added",
-            "label": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
-            "item_type": "record",
-            "summary": "added: DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
-            "after": {
-              "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
-              "summary": "We present a large-scale study of agentic memory on DejaVuBench, our new benchmark of six ultra-long-horizon task suites spanning data science, financial and API workflows, operational ticketing, algorithmic optimization, and software engineering. We evaluate two forms of experience transfer: continual learning across streams of related tasks that process 6--35M new tokens per run (far exceeding a 1M-token context window), with mid-stream policy changes and irrelevant interruptions; and self-improvement through repeated attempts at the same task. We compare in-context learning against external memory systems across nine frontier and open-weight models. Our findings are sobering. The memory mechanisms that we evaluated are unreliable for long-running task streams: success rates vary widely across seeds, as differences in retained lessons lead to persistent performance gaps across runs. External memory reduces exploration cost but does not consistently improve task success. And memory-based self-improvement is not guaranteed: retaining experience does not consistently outperform independent sampling, and its benefits depend on model capability and on the detail and frequency of verifier feedback.",
-              "organization": {
-                "_id": "60262b67268c201cdc8b7d43",
-                "name": "nvidia",
-                "fullname": "NVIDIA",
-                "avatar": "https://cdn-avatars.huggingface.co/v1/production/uploads/65df9200dc3292a8983e5017/Vs5FPVCH-VZBipV3qKTuy.png"
-              },
-              "link": "https://huggingface.co/papers/2612.10884",
-              "published_at": "2026-12-08T00:00:00.000Z",
-              "upvotes": 3
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://huggingface.co/api/daily_papers",
-            "content_type": "application/json",
-            "elapsed_ms": 99,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "link=\"https://huggingface.co/papers/\" + paper.id",
-                  "published_at=paper.submittedOnDailyAt",
-                  "upvotes=paper.upvotes"
-                ],
-                "drop": [
-                  "paper",
-                  "publishedAt",
-                  "thumbnail",
-                  "submittedBy",
-                  "isAuthorParticipating",
-                  "numComments"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "link",
-                "namespace": "ai-papers",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://huggingface.co/papers/2612.10884"
     }
   ]
 }
