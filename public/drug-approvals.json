@@ -9,6 +9,99 @@
   },
   "items": [
     {
+      "id": "c7489ceec180b3dd7f37",
+      "title": "FDA approves Kindosys (sodium dichloroacetate) to treat primary pyruvate dehydrogenase complex deficiency (PDCD)",
+      "content_text": "Novel drug approval of 12/11/2026: Kindosys (sodium dichloroacetate) to treat primary pyruvate dehydrogenase complex deficiency (PDCD).",
+      "date_published": "2026-12-11T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "c7489ceec180b3dd7f37",
+          "source": "web",
+          "type": "change",
+          "key": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026#Kindosys",
+          "source_url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+          "timestamp": null,
+          "observed_at": "2026-12-11T22:47:08Z",
+          "data": {
+            "change": "added",
+            "label": "FDA approves Kindosys (sodium dichloroacetate) to treat primary pyruvate dehydrogenase complex deficiency (PDCD)",
+            "item_type": "record",
+            "summary": "added: FDA approves Kindosys (sodium dichloroacetate) to treat primary pyruvate dehydrogenase complex deficiency (PDCD)",
+            "after": {
+              "title": "FDA approves Kindosys (sodium dichloroacetate) to treat primary pyruvate dehydrogenase complex deficiency (PDCD)",
+              "summary": "Novel drug approval of 12/11/2026: Kindosys (sodium dichloroacetate) to treat primary pyruvate dehydrogenase complex deficiency (PDCD).",
+              "link": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+              "published_at": "2026-12-11T00:00:00Z",
+              "drug": "Kindosys"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026",
+            "content_type": "text/html",
+            "elapsed_ms": 213,
+            "not_modified": false,
+            "method": "css"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "name != \"\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "use=replace(replace(trim(use), \"^To (adults|patients|pediatric)\", \"for \\\\1\"), \"^To \", \"to \")",
+                  "title=\"FDA approves \" + trim(name) + \" (\" + trim(ingredient) + \") \" + replace(use, \"^(.{150}[^ ,]*)[ ,].+$\", \"\\\\1…\")",
+                  "summary=\"Novel drug approval of \" + trim(approved) + \": \" + trim(name) + \" (\" + trim(ingredient) + \") \" + use + \".\"",
+                  "published_at=date(replace(replace(replace(trim(approved), \"^(\\\\d)/\", \"0\\\\1/\"), \"/(\\\\d)/\", \"/0\\\\1/\"), \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\"))",
+                  "link=\"https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-\" + replace(published_at, \"-.*$\", \"\")",
+                  "drug=trim(name)"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "drug"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "drug",
+                "namespace": "drug-approvals",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true,
+                "remember": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.fda.gov/drugs/novel-drug-approvals-fda/novel-drug-approvals-2026"
+    },
+    {
       "id": "72689e501d20d3a6dc19",
       "title": "FDA approves Velexbru (tirabrutinib) to treat adults with primary central nervous system lymphoma",
       "content_text": "Novel drug approval of 12/3/2026: Velexbru (tirabrutinib) to treat adults with primary central nervous system lymphoma.",
