@@ -1,13 +1,493 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "New listings: Coinbase, Binance, OKX, Upbit",
-  "home_page_url": "https://api.upbit.com/v1/market/all",
+  "home_page_url": "https://api.exchange.coinbase.com/products",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "d78a62992f5fea96503f",
+      "title": "Coinbase lists XRP (XRP/INR)",
+      "content_text": "A new trading pair on Coinbase's public market list: XRP/INR, XRP against INR. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-15T14:19:15Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "d78a62992f5fea96503f",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.exchange.coinbase.com/products#Coinbase XRP/INR",
+          "source_url": "https://api.exchange.coinbase.com/products",
+          "timestamp": null,
+          "observed_at": "2026-12-15T14:19:15Z",
+          "data": {
+            "change": "added",
+            "label": "Coinbase lists XRP (XRP/INR)",
+            "item_type": "record",
+            "summary": "added: Coinbase lists XRP (XRP/INR)",
+            "after": {
+              "pair": "XRP/INR",
+              "name": "XRP",
+              "quote": "INR",
+              "listed_at": null,
+              "exchange": "Coinbase",
+              "title": "Coinbase lists XRP (XRP/INR)",
+              "summary": "A new trading pair on Coinbase's public market list: XRP/INR, XRP against INR. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Coinbase XRP/INR"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.exchange.coinbase.com/products",
+            "content_type": "application/json",
+            "elapsed_ms": 65,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.exchange.coinbase.com/products"
+    },
+    {
+      "id": "cc7b03db690dd0710066",
+      "title": "Coinbase lists DOGE (DOGE/INR)",
+      "content_text": "A new trading pair on Coinbase's public market list: DOGE/INR, DOGE against INR. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-15T14:19:15Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "cc7b03db690dd0710066",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.exchange.coinbase.com/products#Coinbase DOGE/INR",
+          "source_url": "https://api.exchange.coinbase.com/products",
+          "timestamp": null,
+          "observed_at": "2026-12-15T14:19:15Z",
+          "data": {
+            "change": "added",
+            "label": "Coinbase lists DOGE (DOGE/INR)",
+            "item_type": "record",
+            "summary": "added: Coinbase lists DOGE (DOGE/INR)",
+            "after": {
+              "pair": "DOGE/INR",
+              "name": "DOGE",
+              "quote": "INR",
+              "listed_at": null,
+              "exchange": "Coinbase",
+              "title": "Coinbase lists DOGE (DOGE/INR)",
+              "summary": "A new trading pair on Coinbase's public market list: DOGE/INR, DOGE against INR. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Coinbase DOGE/INR"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.exchange.coinbase.com/products",
+            "content_type": "application/json",
+            "elapsed_ms": 65,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.exchange.coinbase.com/products"
+    },
+    {
+      "id": "678e9a7696813b766705",
+      "title": "Coinbase lists HYPE (HYPE/INR)",
+      "content_text": "A new trading pair on Coinbase's public market list: HYPE/INR, HYPE against INR. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-15T14:19:15Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "678e9a7696813b766705",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.exchange.coinbase.com/products#Coinbase HYPE/INR",
+          "source_url": "https://api.exchange.coinbase.com/products",
+          "timestamp": null,
+          "observed_at": "2026-12-15T14:19:15Z",
+          "data": {
+            "change": "added",
+            "label": "Coinbase lists HYPE (HYPE/INR)",
+            "item_type": "record",
+            "summary": "added: Coinbase lists HYPE (HYPE/INR)",
+            "after": {
+              "pair": "HYPE/INR",
+              "name": "HYPE",
+              "quote": "INR",
+              "listed_at": null,
+              "exchange": "Coinbase",
+              "title": "Coinbase lists HYPE (HYPE/INR)",
+              "summary": "A new trading pair on Coinbase's public market list: HYPE/INR, HYPE against INR. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Coinbase HYPE/INR"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.exchange.coinbase.com/products",
+            "content_type": "application/json",
+            "elapsed_ms": 65,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.exchange.coinbase.com/products"
+    },
+    {
+      "id": "55e5d27009c80f95f4d6",
+      "title": "Coinbase lists SUI (SUI/INR)",
+      "content_text": "A new trading pair on Coinbase's public market list: SUI/INR, SUI against INR. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-15T14:19:15Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "55e5d27009c80f95f4d6",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.exchange.coinbase.com/products#Coinbase SUI/INR",
+          "source_url": "https://api.exchange.coinbase.com/products",
+          "timestamp": null,
+          "observed_at": "2026-12-15T14:19:15Z",
+          "data": {
+            "change": "added",
+            "label": "Coinbase lists SUI (SUI/INR)",
+            "item_type": "record",
+            "summary": "added: Coinbase lists SUI (SUI/INR)",
+            "after": {
+              "pair": "SUI/INR",
+              "name": "SUI",
+              "quote": "INR",
+              "listed_at": null,
+              "exchange": "Coinbase",
+              "title": "Coinbase lists SUI (SUI/INR)",
+              "summary": "A new trading pair on Coinbase's public market list: SUI/INR, SUI against INR. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Coinbase SUI/INR"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.exchange.coinbase.com/products",
+            "content_type": "application/json",
+            "elapsed_ms": 65,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.exchange.coinbase.com/products"
+    },
+    {
+      "id": "dde8ba1998d677178e38",
+      "title": "Coinbase lists NEAR (NEAR/INR)",
+      "content_text": "A new trading pair on Coinbase's public market list: NEAR/INR, NEAR against INR. New tokens are often risky; data, not investment advice.",
+      "date_published": "2026-12-15T14:19:15Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "dde8ba1998d677178e38",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.exchange.coinbase.com/products#Coinbase NEAR/INR",
+          "source_url": "https://api.exchange.coinbase.com/products",
+          "timestamp": null,
+          "observed_at": "2026-12-15T14:19:15Z",
+          "data": {
+            "change": "added",
+            "label": "Coinbase lists NEAR (NEAR/INR)",
+            "item_type": "record",
+            "summary": "added: Coinbase lists NEAR (NEAR/INR)",
+            "after": {
+              "pair": "NEAR/INR",
+              "name": "NEAR",
+              "quote": "INR",
+              "listed_at": null,
+              "exchange": "Coinbase",
+              "title": "Coinbase lists NEAR (NEAR/INR)",
+              "summary": "A new trading pair on Coinbase's public market list: NEAR/INR, NEAR against INR. New tokens are often risky; data, not investment advice.",
+              "published_at": null,
+              "listing": "Coinbase NEAR/INR"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.exchange.coinbase.com/products",
+            "content_type": "application/json",
+            "elapsed_ms": 65,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "pair=display_name|instId|market|symbol",
+                  "name=english_name|baseAsset|baseCcy|base_currency",
+                  "quote=quoteAsset|quoteCcy|quote_currency",
+                  "listed_at=listTime"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
+                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
+                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
+                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
+                  "published_at=date(listed_at)"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "listing=exchange + \" \" + pair"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://api.exchange.coinbase.com/products"
+    },
     {
       "id": "02b1d43a27858a86ee05",
       "title": "Upbit lists BNB (BTC-BNB)",
@@ -8138,486 +8618,6 @@
         }
       },
       "url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false"
-    },
-    {
-      "id": "e6bcf54406408b80f3f2",
-      "title": "Binance lists SOXXB (SOXXBUSDT)",
-      "content_text": "A new trading pair on Binance's public market list: SOXXBUSDT, SOXXB against USDT. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-25T12:28:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "e6bcf54406408b80f3f2",
-          "source": "web",
-          "type": "change",
-          "key": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false#Binance SOXXBUSDT",
-          "source_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
-          "timestamp": null,
-          "observed_at": "2026-11-25T12:28:00Z",
-          "data": {
-            "change": "added",
-            "label": "Binance lists SOXXB (SOXXBUSDT)",
-            "item_type": "record",
-            "summary": "added: Binance lists SOXXB (SOXXBUSDT)",
-            "after": {
-              "pair": "SOXXBUSDT",
-              "name": "SOXXB",
-              "quote": "USDT",
-              "listed_at": null,
-              "exchange": "Binance",
-              "title": "Binance lists SOXXB (SOXXBUSDT)",
-              "summary": "A new trading pair on Binance's public market list: SOXXBUSDT, SOXXB against USDT. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Binance SOXXBUSDT"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false",
-            "content_type": "application/json",
-            "elapsed_ms": 711,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://data-api.binance.vision/api/v3/exchangeInfo?permissions=SPOT&showPermissionSets=false"
-    },
-    {
-      "id": "1273e7adef12e9b9db7c",
-      "title": "Upbit lists deBridge (BTC-DBR)",
-      "content_text": "A new trading pair on Upbit's public market list: BTC-DBR. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-24T04:34:17Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "1273e7adef12e9b9db7c",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.upbit.com/v1/market/all#Upbit BTC-DBR",
-          "source_url": "https://api.upbit.com/v1/market/all",
-          "timestamp": null,
-          "observed_at": "2026-11-24T04:34:17Z",
-          "data": {
-            "change": "added",
-            "label": "Upbit lists deBridge (BTC-DBR)",
-            "item_type": "record",
-            "summary": "added: Upbit lists deBridge (BTC-DBR)",
-            "after": {
-              "pair": "BTC-DBR",
-              "name": "deBridge",
-              "quote": null,
-              "listed_at": null,
-              "exchange": "Upbit",
-              "title": "Upbit lists deBridge (BTC-DBR)",
-              "summary": "A new trading pair on Upbit's public market list: BTC-DBR. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Upbit BTC-DBR"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.upbit.com/v1/market/all",
-            "content_type": "application/json",
-            "elapsed_ms": 162,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://api.upbit.com/v1/market/all"
-    },
-    {
-      "id": "4335a930dcfd8ec6c1f1",
-      "title": "Upbit lists deBridge (USDT-DBR)",
-      "content_text": "A new trading pair on Upbit's public market list: USDT-DBR. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-24T04:34:17Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "4335a930dcfd8ec6c1f1",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.upbit.com/v1/market/all#Upbit USDT-DBR",
-          "source_url": "https://api.upbit.com/v1/market/all",
-          "timestamp": null,
-          "observed_at": "2026-11-24T04:34:17Z",
-          "data": {
-            "change": "added",
-            "label": "Upbit lists deBridge (USDT-DBR)",
-            "item_type": "record",
-            "summary": "added: Upbit lists deBridge (USDT-DBR)",
-            "after": {
-              "pair": "USDT-DBR",
-              "name": "deBridge",
-              "quote": null,
-              "listed_at": null,
-              "exchange": "Upbit",
-              "title": "Upbit lists deBridge (USDT-DBR)",
-              "summary": "A new trading pair on Upbit's public market list: USDT-DBR. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Upbit USDT-DBR"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.upbit.com/v1/market/all",
-            "content_type": "application/json",
-            "elapsed_ms": 162,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://api.upbit.com/v1/market/all"
-    },
-    {
-      "id": "604d32a2f20374cd725f",
-      "title": "Upbit lists Orochi Network (KRW-ON)",
-      "content_text": "A new trading pair on Upbit's public market list: KRW-ON. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-24T04:34:17Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "604d32a2f20374cd725f",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.upbit.com/v1/market/all#Upbit KRW-ON",
-          "source_url": "https://api.upbit.com/v1/market/all",
-          "timestamp": null,
-          "observed_at": "2026-11-24T04:34:17Z",
-          "data": {
-            "change": "added",
-            "label": "Upbit lists Orochi Network (KRW-ON)",
-            "item_type": "record",
-            "summary": "added: Upbit lists Orochi Network (KRW-ON)",
-            "after": {
-              "pair": "KRW-ON",
-              "name": "Orochi Network",
-              "quote": null,
-              "listed_at": null,
-              "exchange": "Upbit",
-              "title": "Upbit lists Orochi Network (KRW-ON)",
-              "summary": "A new trading pair on Upbit's public market list: KRW-ON. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Upbit KRW-ON"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.upbit.com/v1/market/all",
-            "content_type": "application/json",
-            "elapsed_ms": 162,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://api.upbit.com/v1/market/all"
-    },
-    {
-      "id": "083df25c526412e6e74c",
-      "title": "Upbit lists Acurast (BTC-ACU)",
-      "content_text": "A new trading pair on Upbit's public market list: BTC-ACU. New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-11-24T04:34:17Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "083df25c526412e6e74c",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.upbit.com/v1/market/all#Upbit BTC-ACU",
-          "source_url": "https://api.upbit.com/v1/market/all",
-          "timestamp": null,
-          "observed_at": "2026-11-24T04:34:17Z",
-          "data": {
-            "change": "added",
-            "label": "Upbit lists Acurast (BTC-ACU)",
-            "item_type": "record",
-            "summary": "added: Upbit lists Acurast (BTC-ACU)",
-            "after": {
-              "pair": "BTC-ACU",
-              "name": "Acurast",
-              "quote": null,
-              "listed_at": null,
-              "exchange": "Upbit",
-              "title": "Upbit lists Acurast (BTC-ACU)",
-              "summary": "A new trading pair on Upbit's public market list: BTC-ACU. New tokens are often risky; data, not investment advice.",
-              "published_at": null,
-              "listing": "Upbit BTC-ACU"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.upbit.com/v1/market/all",
-            "content_type": "application/json",
-            "elapsed_ms": 162,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://api.upbit.com/v1/market/all"
     }
   ]
 }
