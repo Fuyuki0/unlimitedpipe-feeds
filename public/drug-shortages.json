@@ -9,6 +9,104 @@
   },
   "items": [
     {
+      "id": "fde05a7d64b57aad70cb",
+      "title": "To be discontinued: Ifosfamide Injection",
+      "content_text": "To be discontinued for Ifosfamide Injection, Oncology. First posted 2026-12-16, last updated 2026-12-16 (FDA drug shortage list).",
+      "date_published": "2026-12-16T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "fde05a7d64b57aad70cb",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Ifosfamide Injection | To Be Discontinued",
+          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+          "timestamp": null,
+          "observed_at": "2026-12-16T20:09:58Z",
+          "data": {
+            "change": "added",
+            "label": "To be discontinued: Ifosfamide Injection",
+            "item_type": "record",
+            "summary": "added: To be discontinued: Ifosfamide Injection",
+            "after": {
+              "title": "To be discontinued: Ifosfamide Injection",
+              "summary": "To be discontinued for Ifosfamide Injection, Oncology. First posted 2026-12-16, last updated 2026-12-16 (FDA drug shortage list).",
+              "link": "https://dps.fda.gov/drugshortages",
+              "published_at": "2026-12-16T00:00:00Z",
+              "change": "Ifosfamide Injection | To Be Discontinued"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+            "content_type": "application/json",
+            "elapsed_ms": 264,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
+                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
+                  "title=state + \": \" + drug",
+                  "area=default(therapeutic_category.0, \"\")",
+                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
+                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
+                  "link=\"https://dps.fda.gov/drugshortages\"",
+                  "change=drug + \" | \" + status"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "change",
+                "namespace": "drug-shortages",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://dps.fda.gov/drugshortages"
+    },
+    {
       "id": "f897a60b29dcaffd0f06",
       "title": "Drug shortage: Dextroamphetamine Transdermal System",
       "content_text": "Drug shortage for Dextroamphetamine Transdermal System, Psychiatry. First posted 2026-12-15, last updated 2026-12-15 (FDA drug shortage list).",
@@ -9638,104 +9736,6 @@
               "link": "https://dps.fda.gov/drugshortages",
               "published_at": "2017-11-06T00:00:00Z",
               "change": "Dopamine Hydrochloride Injection | Current"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-            "content_type": "application/json",
-            "elapsed_ms": 254,
-            "not_modified": true,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.38"
-            },
-            {
-              "step": "map",
-              "version": "0.10.38",
-              "args": {
-                "assign": [
-                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
-                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
-                  "title=state + \": \" + drug",
-                  "area=default(therapeutic_category.0, \"\")",
-                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
-                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
-                  "link=\"https://dps.fda.gov/drugshortages\"",
-                  "change=drug + \" | \" + status"
-                ]
-              }
-            },
-            {
-              "step": "dedupe",
-              "version": "0.10.38",
-              "args": {
-                "by": [
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.38",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.38",
-              "args": {
-                "key": "change",
-                "namespace": "drug-shortages",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://dps.fda.gov/drugshortages"
-    },
-    {
-      "id": "949e9fa3a6d1b79bed3a",
-      "title": "Drug shortage: Sterile Water Injection",
-      "content_text": "Drug shortage for Sterile Water Injection, Other. First posted 2021-11-23, last updated 2026-09-22 (FDA drug shortage list).",
-      "date_published": "2021-11-23T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "949e9fa3a6d1b79bed3a",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Sterile Water Injection | Current",
-          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-          "timestamp": null,
-          "observed_at": "2026-10-03T08:08:03Z",
-          "data": {
-            "change": "added",
-            "label": "Drug shortage: Sterile Water Injection",
-            "item_type": "record",
-            "summary": "added: Drug shortage: Sterile Water Injection",
-            "after": {
-              "title": "Drug shortage: Sterile Water Injection",
-              "summary": "Drug shortage for Sterile Water Injection, Other. First posted 2021-11-23, last updated 2026-09-22 (FDA drug shortage list).",
-              "link": "https://dps.fda.gov/drugshortages",
-              "published_at": "2021-11-23T00:00:00Z",
-              "change": "Sterile Water Injection | Current"
             }
           },
           "metadata": {
