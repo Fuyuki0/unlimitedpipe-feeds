@@ -9,6 +9,104 @@
   },
   "items": [
     {
+      "id": "f897a60b29dcaffd0f06",
+      "title": "Drug shortage: Dextroamphetamine Transdermal System",
+      "content_text": "Drug shortage for Dextroamphetamine Transdermal System, Psychiatry. First posted 2026-12-15, last updated 2026-12-15 (FDA drug shortage list).",
+      "date_published": "2026-12-15T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "f897a60b29dcaffd0f06",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Dextroamphetamine Transdermal System | Current",
+          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+          "timestamp": null,
+          "observed_at": "2026-12-16T10:10:45Z",
+          "data": {
+            "change": "added",
+            "label": "Drug shortage: Dextroamphetamine Transdermal System",
+            "item_type": "record",
+            "summary": "added: Drug shortage: Dextroamphetamine Transdermal System",
+            "after": {
+              "title": "Drug shortage: Dextroamphetamine Transdermal System",
+              "summary": "Drug shortage for Dextroamphetamine Transdermal System, Psychiatry. First posted 2026-12-15, last updated 2026-12-15 (FDA drug shortage list).",
+              "link": "https://dps.fda.gov/drugshortages",
+              "published_at": "2026-12-15T00:00:00Z",
+              "change": "Dextroamphetamine Transdermal System | Current"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+            "content_type": "application/json",
+            "elapsed_ms": 210,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
+                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
+                  "title=state + \": \" + drug",
+                  "area=default(therapeutic_category.0, \"\")",
+                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
+                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
+                  "link=\"https://dps.fda.gov/drugshortages\"",
+                  "change=drug + \" | \" + status"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "change",
+                "namespace": "drug-shortages",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://dps.fda.gov/drugshortages"
+    },
+    {
       "id": "d25324b852243feab0ac",
       "title": "Drug shortage: Cefotaxime Sodium Powder, for Solution",
       "content_text": "Drug shortage for Cefotaxime Sodium Powder, for Solution, Anti-Infective. First posted 2015-02-17, last updated 2026-12-14 (FDA drug shortage list).",
@@ -9638,104 +9736,6 @@
               "link": "https://dps.fda.gov/drugshortages",
               "published_at": "2021-11-23T00:00:00Z",
               "change": "Sterile Water Injection | Current"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-            "content_type": "application/json",
-            "elapsed_ms": 254,
-            "not_modified": true,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.38"
-            },
-            {
-              "step": "map",
-              "version": "0.10.38",
-              "args": {
-                "assign": [
-                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
-                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
-                  "title=state + \": \" + drug",
-                  "area=default(therapeutic_category.0, \"\")",
-                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
-                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
-                  "link=\"https://dps.fda.gov/drugshortages\"",
-                  "change=drug + \" | \" + status"
-                ]
-              }
-            },
-            {
-              "step": "dedupe",
-              "version": "0.10.38",
-              "args": {
-                "by": [
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.38",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.38",
-              "args": {
-                "key": "change",
-                "namespace": "drug-shortages",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://dps.fda.gov/drugshortages"
-    },
-    {
-      "id": "3b2aaba9d9db2e146653",
-      "title": "Drug shortage: Sufentanil Citrate Injection",
-      "content_text": "Drug shortage for Sufentanil Citrate Injection, Analgesia/Addiction. First posted 2022-05-03, last updated 2026-09-22 (FDA drug shortage list).",
-      "date_published": "2022-05-03T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "3b2aaba9d9db2e146653",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Sufentanil Citrate Injection | Current",
-          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-          "timestamp": null,
-          "observed_at": "2026-10-03T08:08:03Z",
-          "data": {
-            "change": "added",
-            "label": "Drug shortage: Sufentanil Citrate Injection",
-            "item_type": "record",
-            "summary": "added: Drug shortage: Sufentanil Citrate Injection",
-            "after": {
-              "title": "Drug shortage: Sufentanil Citrate Injection",
-              "summary": "Drug shortage for Sufentanil Citrate Injection, Analgesia/Addiction. First posted 2022-05-03, last updated 2026-09-22 (FDA drug shortage list).",
-              "link": "https://dps.fda.gov/drugshortages",
-              "published_at": "2022-05-03T00:00:00Z",
-              "change": "Sufentanil Citrate Injection | Current"
             }
           },
           "metadata": {
