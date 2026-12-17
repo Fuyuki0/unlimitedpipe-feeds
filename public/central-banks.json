@@ -1,13 +1,120 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Central banks (Fed, ECB, BoJ, BoE, RBI, RBA)",
-  "home_page_url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+  "home_page_url": "https://www.rbi.org.in/pressreleases_rss.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "aaab9424e37a13eb6a34",
+      "title": "Reserve Bank of India: RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
+      "content_text": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Thursday, December 17, 2026, as under:\nSl. No. Notified Amount\n(₹ crore) Tenor\n(day) Window Timing Date of Reversal 1 75,000 14 10:30 AM to 11:00 AM December 31, 2026\n(Thursday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022.\nAjit Prasad\nDeputy General…",
+      "date_published": "2026-12-17T05:19:34Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "aaab9424e37a13eb6a34",
+          "source": "rss",
+          "type": "change",
+          "key": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208",
+          "source_url": "https://www.rbi.org.in/pressreleases_rss.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-17T05:19:34Z",
+          "data": {
+            "change": "added",
+            "label": "Reserve Bank of India: RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
+            "item_type": "entry",
+            "summary": "added: Reserve Bank of India: RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
+            "after": {
+              "title": "Reserve Bank of India: RBI to conduct 14-day Variable Rate Repo (VRR) auction under LAF on December 17, 2026",
+              "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208",
+              "id": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208",
+              "author": null,
+              "published_at": null,
+              "updated_at": null,
+              "summary": "On a review of current and evolving liquidity conditions, it has been decided to conduct a Variable Rate Repo (VRR) auction on Thursday, December 17, 2026, as under:\nSl. No. Notified Amount\n(₹ crore) Tenor\n(day) Window Timing Date of Reversal 1 75,000 14 10:30 AM to 11:00 AM December 31, 2026\n(Thursday) 2. The operational guidelines for the auction will be same as given in Reserve Bank’s Press Release 2021-2022/1572 dated January 20, 2022.\nAjit Prasad\nDeputy General Manager\n(Communications)\nPress Release: 2026-2027/1730",
+              "categories": [],
+              "feed": {
+                "title": "PRESS RELEASES FROM RBI",
+                "url": "http://www.rbi.org.in",
+                "feed_url": "https://www.rbi.org.in/pressreleases_rss.xml"
+              },
+              "outlet": "Reserve Bank of India"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.rbi.org.in/pressreleases_rss.xml",
+            "elapsed_ms": 53,
+            "not_modified": true,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (title matches \"(?i)^(conduct of|results of|outright purchase|amount outstanding|money market operation|statement of accounts|money stock|monetary base|weekly statistical|auction|japanese government bonds held)\")"
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "outlet=replace(source_url, \"^https?://(?:www\\\\d?\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "outlet=replace(outlet, \"^federalreserve\\\\.gov$\", \"Federal Reserve\")",
+                  "outlet=replace(outlet, \"^ecb\\\\.europa\\\\.eu$\", \"ECB\")",
+                  "outlet=replace(outlet, \"^boj\\\\.or\\\\.jp$\", \"Bank of Japan\")",
+                  "outlet=replace(outlet, \"^bankofengland\\\\.co\\\\.uk$\", \"Bank of England\")",
+                  "outlet=replace(outlet, \"^rbi\\\\.org\\\\.in$\", \"Reserve Bank of India\")",
+                  "outlet=replace(outlet, \"^rba\\\\.gov\\\\.au$\", \"Reserve Bank of Australia\")",
+                  "title=outlet + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "central-banks",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64208"
+    },
     {
       "id": "d8037db013187e81af31",
       "title": "Bank of Japan: Flow of Funds Accounts (3rd Quarter 2026, Preliminary Figures)",
@@ -15960,113 +16067,6 @@
         }
       },
       "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64171"
-    },
-    {
-      "id": "b96f3daeb29daaaffd15",
-      "title": "Reserve Bank of India: Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
-      "content_text": "Reserve Bank of India: Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
-      "date_published": "2026-12-10T10:25:31Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "b96f3daeb29daaaffd15",
-          "source": "rss",
-          "type": "change",
-          "key": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170",
-          "source_url": "https://www.rbi.org.in/pressreleases_rss.xml",
-          "timestamp": null,
-          "observed_at": "2026-12-10T10:25:31Z",
-          "data": {
-            "change": "added",
-            "label": "Reserve Bank of India: Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
-            "item_type": "entry",
-            "summary": "added: Reserve Bank of India: Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
-            "after": {
-              "title": "Reserve Bank of India: Guidance on Responsible Adoption of Artificial Intelligence (RAAI Guidance) in the Financial Sector, 2026",
-              "link": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170",
-              "id": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170",
-              "author": null,
-              "published_at": null,
-              "updated_at": null,
-              "summary": null,
-              "categories": [],
-              "feed": {
-                "title": "PRESS RELEASES FROM RBI",
-                "url": "http://www.rbi.org.in",
-                "feed_url": "https://www.rbi.org.in/pressreleases_rss.xml"
-              },
-              "outlet": "Reserve Bank of India"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.rbi.org.in/pressreleases_rss.xml",
-            "elapsed_ms": 74,
-            "not_modified": true,
-            "method": "rss20"
-          },
-          "provenance": [
-            {
-              "step": "rss",
-              "version": "0.10.62"
-            },
-            {
-              "step": "filter",
-              "version": "0.10.62",
-              "args": {
-                "expr": "not (title matches \"(?i)^(conduct of|results of|outright purchase|amount outstanding|money market operation|statement of accounts|money stock|monetary base|weekly statistical|auction|japanese government bonds held)\")"
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "outlet=replace(source_url, \"^https?://(?:www\\\\d?\\\\.)?([^/]+).*$\", \"\\\\1\")",
-                  "outlet=replace(outlet, \"^federalreserve\\\\.gov$\", \"Federal Reserve\")",
-                  "outlet=replace(outlet, \"^ecb\\\\.europa\\\\.eu$\", \"ECB\")",
-                  "outlet=replace(outlet, \"^boj\\\\.or\\\\.jp$\", \"Bank of Japan\")",
-                  "outlet=replace(outlet, \"^bankofengland\\\\.co\\\\.uk$\", \"Bank of England\")",
-                  "outlet=replace(outlet, \"^rbi\\\\.org\\\\.in$\", \"Reserve Bank of India\")",
-                  "outlet=replace(outlet, \"^rba\\\\.gov\\\\.au$\", \"Reserve Bank of Australia\")",
-                  "title=outlet + \": \" + title"
-                ]
-              }
-            },
-            {
-              "step": "dedupe",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "link"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "namespace": "central-banks",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170"
     }
   ]
 }
