@@ -1,13 +1,116 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Central bank interest rate decisions",
-  "home_page_url": "https://www.bankofengland.co.uk/rss/news",
+  "home_page_url": "https://www.ecb.europa.eu/rss/press.html",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "bf1233f03dca5fbcaa73",
+      "title": "ECB rate decision: Monetary policy decisions",
+      "content_text": "ECB rate decision: Monetary policy decisions",
+      "date_published": "2026-12-17T13:15:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "bf1233f03dca5fbcaa73",
+          "source": "rss",
+          "type": "change",
+          "key": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+          "source_url": "https://www.ecb.europa.eu/rss/press.html",
+          "timestamp": null,
+          "observed_at": "2026-12-17T13:18:02Z",
+          "data": {
+            "change": "added",
+            "label": "ECB rate decision: Monetary policy decisions",
+            "item_type": "entry",
+            "summary": "added: ECB rate decision: Monetary policy decisions",
+            "after": {
+              "title": "ECB rate decision: Monetary policy decisions",
+              "link": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+              "id": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html",
+              "author": null,
+              "published_at": "2026-12-17T13:15:00Z",
+              "updated_at": "2026-12-17T13:15:00Z",
+              "summary": null,
+              "categories": [],
+              "feed": {
+                "title": "ECB - European Central Bank",
+                "url": "https://www.ecb.europa.eu/",
+                "feed_url": "https://www.ecb.europa.eu/rss/press.html"
+              },
+              "bank": "ECB"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.ecb.europa.eu/rss/press.html",
+            "elapsed_ms": 282,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "title matches \"(?i)FOMC statement|monetary policy decision|bank rate|statement on monetary policy|policy (interest )?rate|monetary policy statement|resolution of the monetary policy committee|changes to the (key )?(interest )?rates\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "bank=replace(source_url, \"^https?://(?:www\\\\d?\\\\.)?([^/]+).*$\", \"\\\\1\")",
+                  "bank=replace(replace(replace(replace(bank, \"^federalreserve\\\\.gov$\", \"Federal Reserve\"), \"^ecb\\\\.europa\\\\.eu$\", \"ECB\"), \"^bankofengland\\\\.co\\\\.uk$\", \"Bank of England\"), \"^boj\\\\.or\\\\.jp$\", \"Bank of Japan\")",
+                  "bank=replace(replace(replace(bank, \"^bankofcanada\\\\.ca$\", \"Bank of Canada\"), \"^rba\\\\.gov\\\\.au$\", \"Reserve Bank of Australia\"), \"^rbi\\\\.org\\\\.in$\", \"Reserve Bank of India\")",
+                  "title=bank + \" rate decision: \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "rate-decisions",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html"
+    },
     {
       "id": "c79e435a3cd2f07289df",
       "title": "Bank of England rate decision: Bank Rate maintained at 4% - December 2026 Monetary Policy Summary and Minutes",
