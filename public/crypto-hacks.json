@@ -9,6 +9,115 @@
   },
   "items": [
     {
+      "id": "fe57d52374c894592060",
+      "title": "https://api.llama.fi/hacks",
+      "content_text": "Target: DeFi Protocol. From DefiLlama's list of hacks.",
+      "date_published": "2026-12-17T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "fe57d52374c894592060",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.llama.fi/hacks#BFZ 1797465600",
+          "source_url": "https://api.llama.fi/hacks",
+          "timestamp": null,
+          "observed_at": "2026-12-19T04:58:53Z",
+          "data": {
+            "change": "added",
+            "label": "https://api.llama.fi/hacks",
+            "item_type": "record",
+            "summary": "added: https://api.llama.fi/hacks",
+            "after": {
+              "title": null,
+              "summary": "Target: DeFi Protocol. From DefiLlama's list of hacks.",
+              "published_at": "2026-12-17T00:00:00Z",
+              "link": "https://defillama.com/hacks",
+              "id": "BFZ 1797465600",
+              "chain": [
+                "BSC"
+              ],
+              "amount": 127300
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.llama.fi/hacks",
+            "content_type": "application/json",
+            "elapsed_ms": 36,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "date"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "limit",
+              "version": "0.10.62",
+              "args": {
+                "count": 50
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "lost=\"$\" + short(amount)",
+                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
+                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
+                  "summary=default(technique + \". \", \"\") + default(\"Target: \" + targetType + \". \", \"\") + \"From DefiLlama's list of hacks.\"",
+                  "published_at=date(date)",
+                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
+                  "id=name + \" \" + date"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title=title|untold",
+                  "summary",
+                  "published_at",
+                  "link",
+                  "id",
+                  "chain",
+                  "amount"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "crypto-hacks",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://defillama.com/hacks"
+    },
+    {
       "id": "2eb8b89d279d51088900",
       "title": "TokenWorks: hacked, amount not disclosed (access control)",
       "content_text": "Arbitrary External Call. Target: DeFi Protocol. From DefiLlama's list of hacks.",
@@ -10742,113 +10851,6 @@
                 "CORE"
               ],
               "amount": null
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.llama.fi/hacks",
-            "content_type": "application/json",
-            "elapsed_ms": 33,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "date"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "limit",
-              "version": "0.10.62",
-              "args": {
-                "count": 50
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "lost=\"$\" + short(amount)",
-                  "title=name + \": \" + lost + \" lost (\" + lower(classification) + \")\"",
-                  "untold=name + \": hacked, amount not disclosed (\" + lower(classification) + \")\"",
-                  "summary=default(technique + \". \", \"\") + default(\"Target: \" + targetType + \". \", \"\") + \"From DefiLlama's list of hacks.\"",
-                  "published_at=date(date)",
-                  "link=replace(source, \"^$\", \"https://defillama.com/hacks\")",
-                  "id=name + \" \" + date"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title=title|untold",
-                  "summary",
-                  "published_at",
-                  "link",
-                  "id",
-                  "chain",
-                  "amount"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "id",
-                "namespace": "crypto-hacks",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://defillama.com/hacks"
-    },
-    {
-      "id": "dad0cdb2575c149730d8",
-      "title": "Troves: $666.9K lost (access control)",
-      "content_text": "Improper Access Control. Target: DeFi Protocol. From DefiLlama's list of hacks.",
-      "date_published": "2026-10-31T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "dad0cdb2575c149730d8",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.llama.fi/hacks#Troves 1793404800",
-          "source_url": "https://api.llama.fi/hacks",
-          "timestamp": null,
-          "observed_at": "2026-11-05T09:54:11Z",
-          "data": {
-            "change": "added",
-            "label": "Troves: $666.9K lost (access control)",
-            "item_type": "record",
-            "summary": "added: Troves: $666.9K lost (access control)",
-            "after": {
-              "title": "Troves: $666.9K lost (access control)",
-              "summary": "Improper Access Control. Target: DeFi Protocol. From DefiLlama's list of hacks.",
-              "published_at": "2026-10-31T00:00:00Z",
-              "link": "https://defillama.com/hacks",
-              "id": "Troves 1793404800",
-              "chain": null,
-              "amount": 666935
             }
           },
           "metadata": {
