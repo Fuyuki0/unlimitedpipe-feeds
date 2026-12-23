@@ -9,6 +9,104 @@
   },
   "items": [
     {
+      "id": "ad968cbb8f7a821d54fb",
+      "title": "To be discontinued: Tofacitinib Citrate Tablet, Extended Release",
+      "content_text": "To be discontinued for Tofacitinib Citrate Tablet, Extended Release, Rheumatology. First posted 2026-12-22, last updated 2026-12-22 (FDA drug shortage list).",
+      "date_published": "2026-12-22T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "ad968cbb8f7a821d54fb",
+          "source": "web",
+          "type": "change",
+          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Tofacitinib Citrate Tablet, Extended Release | To Be Discontinued",
+          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+          "timestamp": null,
+          "observed_at": "2026-12-23T06:35:37Z",
+          "data": {
+            "change": "added",
+            "label": "To be discontinued: Tofacitinib Citrate Tablet, Extended Release",
+            "item_type": "record",
+            "summary": "added: To be discontinued: Tofacitinib Citrate Tablet, Extended Release",
+            "after": {
+              "title": "To be discontinued: Tofacitinib Citrate Tablet, Extended Release",
+              "summary": "To be discontinued for Tofacitinib Citrate Tablet, Extended Release, Rheumatology. First posted 2026-12-22, last updated 2026-12-22 (FDA drug shortage list).",
+              "link": "https://dps.fda.gov/drugshortages",
+              "published_at": "2026-12-22T00:00:00Z",
+              "change": "Tofacitinib Citrate Tablet, Extended Release | To Be Discontinued"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
+            "content_type": "application/json",
+            "elapsed_ms": 452,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
+                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
+                  "title=state + \": \" + drug",
+                  "area=default(therapeutic_category.0, \"\")",
+                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
+                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
+                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
+                  "link=\"https://dps.fda.gov/drugshortages\"",
+                  "change=drug + \" | \" + status"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "change"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "change",
+                "namespace": "drug-shortages",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://dps.fda.gov/drugshortages"
+    },
+    {
       "id": "aea1a8fe6292dced4e07",
       "title": "To be discontinued: Atazanavir Sulfate Capsule",
       "content_text": "To be discontinued for Atazanavir Sulfate Capsule, Antiviral. First posted 2026-12-18, last updated 2026-12-18 (FDA drug shortage list).",
@@ -9638,104 +9736,6 @@
               "link": "https://dps.fda.gov/drugshortages",
               "published_at": "2012-01-01T00:00:00Z",
               "change": "Fentanyl Citrate Injection | Current"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-            "content_type": "application/json",
-            "elapsed_ms": 254,
-            "not_modified": true,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.38"
-            },
-            {
-              "step": "map",
-              "version": "0.10.38",
-              "args": {
-                "assign": [
-                  "drug=replace(generic_name, \"\\\\s+\", \" \")",
-                  "state=replace(replace(replace(status, \"^Current$\", \"Drug shortage\"), \"^Resolved$\", \"Drug shortage resolved\"), \"^To Be Discontinued$\", \"To be discontinued\")",
-                  "title=state + \": \" + drug",
-                  "area=default(therapeutic_category.0, \"\")",
-                  "first=replace(initial_posting_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "last=replace(update_date, \"^(\\\\d\\\\d)/(\\\\d\\\\d)/(\\\\d{4})$\", \"\\\\3-\\\\1-\\\\2\")",
-                  "summary=state + \" for \" + drug + replace(\", \" + area, \"^, $\", \"\") + \". First posted \" + first + \", last updated \" + last + \" (FDA drug shortage list).\"",
-                  "published_at=replace(replace(status, \"^Current$\", first), \"^(Resolved|To Be Discontinued)$\", last) + \"T00:00:00Z\"",
-                  "link=\"https://dps.fda.gov/drugshortages\"",
-                  "change=drug + \" | \" + status"
-                ]
-              }
-            },
-            {
-              "step": "dedupe",
-              "version": "0.10.38",
-              "args": {
-                "by": [
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.38",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "change"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.38",
-              "args": {
-                "key": "change",
-                "namespace": "drug-shortages",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://dps.fda.gov/drugshortages"
-    },
-    {
-      "id": "9b67845203587e5a29fb",
-      "title": "Drug shortage: Promethazine Hydrochloride Injection",
-      "content_text": "Drug shortage for Promethazine Hydrochloride Injection, Analgesia/Addiction. First posted 2023-11-21, last updated 2026-09-22 (FDA drug shortage list).",
-      "date_published": "2023-11-21T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "9b67845203587e5a29fb",
-          "source": "web",
-          "type": "change",
-          "key": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000#Promethazine Hydrochloride Injection | Current",
-          "source_url": "https://api.fda.gov/drug/shortages.json?sort=update_date:desc&limit=1000",
-          "timestamp": null,
-          "observed_at": "2026-10-03T08:08:03Z",
-          "data": {
-            "change": "added",
-            "label": "Drug shortage: Promethazine Hydrochloride Injection",
-            "item_type": "record",
-            "summary": "added: Drug shortage: Promethazine Hydrochloride Injection",
-            "after": {
-              "title": "Drug shortage: Promethazine Hydrochloride Injection",
-              "summary": "Drug shortage for Promethazine Hydrochloride Injection, Analgesia/Addiction. First posted 2023-11-21, last updated 2026-09-22 (FDA drug shortage list).",
-              "link": "https://dps.fda.gov/drugshortages",
-              "published_at": "2023-11-21T00:00:00Z",
-              "change": "Promethazine Hydrochloride Injection | Current"
             }
           },
           "metadata": {
