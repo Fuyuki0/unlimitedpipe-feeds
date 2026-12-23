@@ -1,13 +1,114 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "US economic data releases",
-  "home_page_url": "https://apps.bea.gov/rss/rss.xml",
+  "home_page_url": "https://www.dol.gov/rss/releases.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "0831919e9468650b1815",
+      "title": "Labor Department: Unemployment Insurance Weekly Claims Report",
+      "content_text": "In the week ending December 19, the advance figure for seasonally adjusted initial claims was 181,000, unchanged from the previous week's unrevised level of 181,000. The 4-week moving average was 184,500, a decrease of 2,500 from the previous week's unrevised average of 187,000.",
+      "date_published": "2026-12-23T12:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "0831919e9468650b1815",
+          "source": "rss",
+          "type": "change",
+          "key": "http://www.dol.gov/newsroom/releases/eta/eta20261223",
+          "source_url": "https://www.dol.gov/rss/releases.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-23T20:16:07Z",
+          "data": {
+            "change": "added",
+            "label": "Labor Department: Unemployment Insurance Weekly Claims Report",
+            "item_type": "entry",
+            "summary": "added: Labor Department: Unemployment Insurance Weekly Claims Report",
+            "after": {
+              "title": "Labor Department: Unemployment Insurance Weekly Claims Report",
+              "link": "http://www.dol.gov/newsroom/releases/eta/eta20261223",
+              "id": "http://www.dol.gov/newsroom/releases/eta/eta20261223",
+              "author": "",
+              "published_at": "2026-12-23T12:00:00Z",
+              "updated_at": "2026-12-23T12:00:00Z",
+              "summary": "In the week ending December 19, the advance figure for seasonally adjusted initial claims was 181,000, unchanged from the previous week's unrevised level of 181,000. The 4-week moving average was 184,500, a decrease of 2,500 from the previous week's unrevised average of 187,000.",
+              "categories": [],
+              "feed": {
+                "title": "DOL News Releases and Briefs",
+                "url": "http://www.dol.gov/",
+                "feed_url": "https://www.dol.gov/rss/releases.xml"
+              },
+              "agency": "Labor Department"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.dol.gov/rss/releases.xml",
+            "elapsed_ms": 95,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (source_url contains \"dol.gov\") or title matches \"(?i)weekly claims|employment situation|job openings\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "agency=replace(replace(replace(source_url, \"^.*bea\\\\.gov.*$\", \"BEA\"), \"^.*census\\\\.gov.*$\", \"Census Bureau\"), \"^.*dol\\\\.gov.*$\", \"Labor Department\")",
+                  "title=agency + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "us-economy",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "http://www.dol.gov/newsroom/releases/eta/eta20261223"
+    },
     {
       "id": "05b364ccdfb0a69c7add",
       "title": "BEA: Personal Income and Outlays, November 2026",
@@ -10006,107 +10107,6 @@
         }
       },
       "url": "https://www.bea.gov/news/2018/us-virgin-islands-gdp-decreases-2017"
-    },
-    {
-      "id": "0573feaa0db9d1f772b5",
-      "title": "BEA: Foreign Direct Investment by Country and Industry, 2017",
-      "content_text": "In 2017, the U.S. direct investment abroad position increased to $6,013.3 billion and the foreign direct investment in the United States position increased to $4,025.5 billion, according to statistics released by the Bureau of Economic Analysis (BEA). The increases were mainly due to increased investment with countries in Europe. Full Text",
-      "date_published": "2018-07-30T12:30:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "0573feaa0db9d1f772b5",
-          "source": "rss",
-          "type": "change",
-          "key": "https://apps.bea.gov/newsreleases/international/fdici/2018/fdici0718.htm",
-          "source_url": "https://apps.bea.gov/rss/rss.xml",
-          "timestamp": null,
-          "observed_at": "2026-09-27T11:59:51Z",
-          "data": {
-            "change": "added",
-            "label": "BEA: Foreign Direct Investment by Country and Industry, 2017",
-            "item_type": "entry",
-            "summary": "added: BEA: Foreign Direct Investment by Country and Industry, 2017",
-            "after": {
-              "title": "BEA: Foreign Direct Investment by Country and Industry, 2017",
-              "link": "https://apps.bea.gov/newsreleases/international/fdici/2018/fdici0718.htm",
-              "id": "https://apps.bea.gov/newsreleases/international/fdici/2018/fdici0718.htm",
-              "author": null,
-              "published_at": "2018-07-30T12:30:00Z",
-              "updated_at": "2018-07-30T12:30:00Z",
-              "summary": "In 2017, the U.S. direct investment abroad position increased to $6,013.3 billion and the foreign direct investment in the United States position increased to $4,025.5 billion, according to statistics released by the Bureau of Economic Analysis (BEA). The increases were mainly due to increased investment with countries in Europe. Full Text",
-              "categories": [],
-              "feed": {
-                "title": "U.S. Bureau of Economic Analysis",
-                "url": "https://www.bea.gov",
-                "feed_url": "https://apps.bea.gov/rss/rss.xml"
-              },
-              "agency": "BEA"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://apps.bea.gov/rss/rss.xml",
-            "elapsed_ms": 325,
-            "not_modified": false,
-            "method": "rss20"
-          },
-          "provenance": [
-            {
-              "step": "rss",
-              "version": "0.10.4"
-            },
-            {
-              "step": "filter",
-              "version": "0.10.4",
-              "args": {
-                "expr": "not (source_url contains \"dol.gov\") or title matches \"(?i)weekly claims|employment situation|job openings\""
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.4",
-              "args": {
-                "assign": [
-                  "agency=replace(replace(replace(source_url, \"^.*bea\\\\.gov.*$\", \"BEA\"), \"^.*census\\\\.gov.*$\", \"Census Bureau\"), \"^.*dol\\\\.gov.*$\", \"Labor Department\")",
-                  "title=agency + \": \" + title"
-                ]
-              }
-            },
-            {
-              "step": "dedupe",
-              "version": "0.10.4",
-              "args": {
-                "by": [
-                  "link"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.4",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.4",
-              "args": {
-                "namespace": "us-economy",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://apps.bea.gov/newsreleases/international/fdici/2018/fdici0718.htm"
     }
   ]
 }
