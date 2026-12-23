@@ -9,6 +9,113 @@
   },
   "items": [
     {
+      "id": "d3703f5547b015ae2e8b",
+      "title": "CVE-2026-144413 (critical 9.1): The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account",
+      "content_text": "The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check or ownership verification — when the target user has no stored `_wmep_email_*` user meta, allowing the attacker-controlled address to be appended to the `$to`…",
+      "date_published": "2026-12-23T07:18:06Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "d3703f5547b015ae2e8b",
+          "source": "web",
+          "type": "change",
+          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-16T00:00:00.000&pubEndDate=2026-12-23T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-144413",
+          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-16T00:00:00.000&pubEndDate=2026-12-23T23:59:59.999&cvssV3Severity=CRITICAL",
+          "timestamp": null,
+          "observed_at": "2026-12-23T07:33:05Z",
+          "data": {
+            "change": "added",
+            "label": "CVE-2026-144413 (critical 9.1): The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account",
+            "item_type": "record",
+            "summary": "added: CVE-2026-144413 (critical 9.1): The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account",
+            "after": {
+              "title": "CVE-2026-144413 (critical 9.1): The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account",
+              "summary": "The WooCommerce Multiple Email Recipients plugin for WordPress is vulnerable to Privilege Escalation via Account Takeover in all versions up to, and including, 1.2.16 This is due to the `add_multiple_email_recipients()` function falling back to reading the `_wmep_email_2` parameter directly from `$_REQUEST` — without any capability check or ownership verification — when the target user has no stored `_wmep_email_*` user meta, allowing the attacker-controlled address to be appended to the `$to` recipient string passed to `wp_mail()`. The only protective gate is a WooCommerce lost-password nonce printed on the public unauthenticated form, which is not bound to any specific user and can therefore be scraped and replayed in a single request without any victim interaction. This makes it possible for unauthenticated attackers to inject their own email address into the `customer_reset_password` email flow — which has additional recipients enabled by default — receive the password-reset message containing the reset key, user ID, and login for any targeted account including administrators, and use it to reset that account's password and achieve full account takeover. Successful exploitation gives the attacker control of a distinct, already-privileged Administrator account; it does not promote the attacker's original account.",
+              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144413",
+              "published_at": "2026-12-23T07:18:06.143Z",
+              "id": "CVE-2026-144413"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-16T00:00:00.000&pubEndDate=2026-12-23T23:59:59.999&cvssV3Severity=CRITICAL",
+            "content_type": "application/json",
+            "elapsed_ms": 648,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "id=cve.id",
+                  "published=cve.published",
+                  "text=cve.descriptions.0.value",
+                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
+                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
+                  "summary=text",
+                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
+                  "published_at=published + \"Z\""
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "id"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "critical-vulnerabilities",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true,
+                "remember": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144413"
+    },
+    {
       "id": "3530f70a59ddb5dd67bd",
       "title": "CVE-2026-158145 (critical 9.9): A vulnerability was identified in Panabit Smart Application Gateway TANGr7p10. Affected by this vulnerability is",
       "content_text": "A vulnerability was identified in Panabit Smart Application Gateway TANGr7p10. Affected by this vulnerability is an unknown functionality of the file admin/cgi-bin/system/ajax_terminal. The manipulation of the argument cmd leads to os command injection. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. The vendor was contacted early about this disclosure but did not respond in any way.",
@@ -15950,113 +16057,6 @@
         }
       },
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155911"
-    },
-    {
-      "id": "ea5c8bbb6722f800a2a5",
-      "title": "CVE-2026-155111 (critical 9.8): A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18)",
-      "content_text": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. A successful exploit could allow the attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with…",
-      "date_published": "2026-12-18T16:18:15Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "ea5c8bbb6722f800a2a5",
-          "source": "web",
-          "type": "change",
-          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-155111",
-          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL",
-          "timestamp": null,
-          "observed_at": "2026-12-22T00:21:29Z",
-          "data": {
-            "change": "added",
-            "label": "CVE-2026-155111 (critical 9.8): A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18)",
-            "item_type": "record",
-            "summary": "added: CVE-2026-155111 (critical 9.8): A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18)",
-            "after": {
-              "title": "CVE-2026-155111 (critical 9.8): A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18)",
-              "summary": "A vulnerability in the Audio, Web and Video Conferencing (AWV) component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated attacker to execute pre-staged malicious content due to an insecure web server configuration. A successful exploit could allow the attacker to execute arbitrary code within the context of the web server, potentially allowing access to sensitive information, modification of system configuration and application data, and disruption of services, with potential impacts on the confidentiality, integrity and availability of the system. It was exploited in the wild in December 2026.",
-              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111",
-              "published_at": "2026-12-18T16:18:15.587Z",
-              "id": "CVE-2026-155111"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL",
-            "content_type": "application/json",
-            "elapsed_ms": 586,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "id=cve.id",
-                  "published=cve.published",
-                  "text=cve.descriptions.0.value",
-                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
-                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
-                  "summary=text",
-                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
-                  "published_at=published + \"Z\""
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "id"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "id",
-                "namespace": "critical-vulnerabilities",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true,
-                "remember": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155111"
     }
   ]
 }
