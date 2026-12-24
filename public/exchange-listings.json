@@ -1,13 +1,66 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "New listings: Coinbase, Binance, OKX, Upbit",
-  "home_page_url": "https://api.upbit.com/v1/market/all",
+  "home_page_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "6598687045ae773f7e30",
+      "title": "Removed: OKX lists BRL1 (BRL1-USDT)",
+      "content_text": "A new trading pair on OKX's public market list: BRL1-USDT, BRL1 against USDT. New tokens are often risky; data, not investment advice.",
+      "date_published": "2025-12-26T10:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "6598687045ae773f7e30",
+          "source": "web",
+          "type": "change",
+          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX BRL1-USDT",
+          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
+          "timestamp": null,
+          "observed_at": "2026-12-24T04:06:28Z",
+          "data": {
+            "change": "removed",
+            "label": "OKX lists BRL1 (BRL1-USDT)",
+            "item_type": "record",
+            "summary": "removed: OKX lists BRL1 (BRL1-USDT)",
+            "before": {
+              "pair": "BRL1-USDT",
+              "name": "BRL1",
+              "quote": "USDT",
+              "listed_at": "1766743200000",
+              "exchange": "OKX",
+              "title": "OKX lists BRL1 (BRL1-USDT)",
+              "summary": "A new trading pair on OKX's public market list: BRL1-USDT, BRL1 against USDT. New tokens are often risky; data, not investment advice.",
+              "published_at": "2025-12-26T10:00:00Z",
+              "listing": "OKX BRL1-USDT"
+            }
+          },
+          "metadata": {
+            "seen": "2026-10-04T20:53:06Z"
+          },
+          "provenance": [
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "listing",
+                "namespace": "exchange-listings-by-exchange",
+                "only": [
+                  "added",
+                  "removed"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
+    },
     {
       "id": "9bffcebb8d37112b66d0",
       "title": "Upbit lists NeoSoul (BTC-DNA)",
@@ -8543,102 +8596,6 @@
               "summary": "A new trading pair on OKX's public market list: XLLY-USDC,  against . New tokens are often risky; data, not investment advice.",
               "published_at": "2026-12-03T09:30:00Z",
               "listing": "OKX XLLY-USDC"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-            "content_type": "application/json",
-            "elapsed_ms": 190,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "pair=display_name|instId|market|symbol",
-                  "name=english_name|baseAsset|baseCcy|base_currency",
-                  "quote=quoteAsset|quoteCcy|quote_currency",
-                  "listed_at=listTime"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "exchange=replace(source_url, \"^https://[a-z.-]*?(coinbase|binance|okx|upbit)\\\\..*$\", \"\\\\1\")",
-                  "exchange=replace(replace(replace(replace(exchange, \"^coinbase$\", \"Coinbase\"), \"^binance$\", \"Binance\"), \"^okx$\", \"OKX\"), \"^upbit$\", \"Upbit\")",
-                  "title=exchange + \" lists \" + name + \" (\" + pair + \")\"",
-                  "summary=\"A new trading pair on \" + exchange + \"'s public market list: \" + pair + default(\", \" + name + \" against \" + quote, \"\") + \". New tokens are often risky; data, not investment advice.\"",
-                  "published_at=date(listed_at)"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "listing=exchange + \" \" + pair"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "listing",
-                "namespace": "exchange-listings-by-exchange",
-                "only": [
-                  "added",
-                  "removed"
-                ]
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT"
-    },
-    {
-      "id": "356404203b63b2be5ad3",
-      "title": "OKX lists (XJNJ-USDC)",
-      "content_text": "A new trading pair on OKX's public market list: XJNJ-USDC,  against . New tokens are often risky; data, not investment advice.",
-      "date_published": "2026-12-03T10:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "356404203b63b2be5ad3",
-          "source": "web",
-          "type": "change",
-          "key": "https://www.okx.com/api/v5/public/instruments?instType=SPOT#OKX XJNJ-USDC",
-          "source_url": "https://www.okx.com/api/v5/public/instruments?instType=SPOT",
-          "timestamp": null,
-          "observed_at": "2026-12-03T07:22:48Z",
-          "data": {
-            "change": "added",
-            "label": "OKX lists  (XJNJ-USDC)",
-            "item_type": "record",
-            "summary": "added: OKX lists  (XJNJ-USDC)",
-            "after": {
-              "pair": "XJNJ-USDC",
-              "name": "",
-              "quote": "",
-              "listed_at": "1796292000000",
-              "exchange": "OKX",
-              "title": "OKX lists  (XJNJ-USDC)",
-              "summary": "A new trading pair on OKX's public market list: XJNJ-USDC,  against . New tokens are often risky; data, not investment advice.",
-              "published_at": "2026-12-03T10:00:00Z",
-              "listing": "OKX XJNJ-USDC"
             }
           },
           "metadata": {
