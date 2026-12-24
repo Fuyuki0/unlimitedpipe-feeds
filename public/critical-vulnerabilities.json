@@ -9,6 +9,220 @@
   },
   "items": [
     {
+      "id": "a50599c0daa338284a7c",
+      "title": "CVE-2026-159564 (critical 9.9): Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated",
+      "content_text": "Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated users with applications,get permission to execute commands in repo-server via a Kustomize helmCharts releaseName. Attackers can upload a Kustomization through GetManifestsWithFiles setting releaseName to --post-renderer=/bin/sh, piping attacker-controlled rendered YAML to the shell to expose repository contents and credentials.",
+      "date_published": "2026-12-24T21:18:05Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "a50599c0daa338284a7c",
+          "source": "web",
+          "type": "change",
+          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-17T00:00:00.000&pubEndDate=2026-12-24T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-159564",
+          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-17T00:00:00.000&pubEndDate=2026-12-24T23:59:59.999&cvssV3Severity=CRITICAL",
+          "timestamp": null,
+          "observed_at": "2026-12-24T21:31:58Z",
+          "data": {
+            "change": "added",
+            "label": "CVE-2026-159564 (critical 9.9): Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated",
+            "item_type": "record",
+            "summary": "added: CVE-2026-159564 (critical 9.9): Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated",
+            "after": {
+              "title": "CVE-2026-159564 (critical 9.9): Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated",
+              "summary": "Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated users with applications,get permission to execute commands in repo-server via a Kustomize helmCharts releaseName. Attackers can upload a Kustomization through GetManifestsWithFiles setting releaseName to --post-renderer=/bin/sh, piping attacker-controlled rendered YAML to the shell to expose repository contents and credentials.",
+              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159564",
+              "published_at": "2026-12-24T21:18:05.987Z",
+              "id": "CVE-2026-159564"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-17T00:00:00.000&pubEndDate=2026-12-24T23:59:59.999&cvssV3Severity=CRITICAL",
+            "content_type": "application/json",
+            "elapsed_ms": 154,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "id=cve.id",
+                  "published=cve.published",
+                  "text=cve.descriptions.0.value",
+                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
+                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
+                  "summary=text",
+                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
+                  "published_at=published + \"Z\""
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "id"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "critical-vulnerabilities",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true,
+                "remember": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159564"
+    },
+    {
+      "id": "0ba3a853ee63c86e2bb6",
+      "title": "CVE-2026-159562 (critical 9.9): Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server",
+      "content_text": "Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server when the Source Hydrator is enabled, follow committed symbolic links into their clone's .git directory because the symlink check does not reject links into .git. An attacker who can push to a tracked repository can symlink kustomization.yaml, the Helm dependency marker, or hydrated output files into .git to overwrite HEAD, so a committed Git configuration runs arbitrary commands…",
+      "date_published": "2026-12-24T21:18:05Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "0ba3a853ee63c86e2bb6",
+          "source": "web",
+          "type": "change",
+          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-17T00:00:00.000&pubEndDate=2026-12-24T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-159562",
+          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-17T00:00:00.000&pubEndDate=2026-12-24T23:59:59.999&cvssV3Severity=CRITICAL",
+          "timestamp": null,
+          "observed_at": "2026-12-24T21:31:58Z",
+          "data": {
+            "change": "added",
+            "label": "CVE-2026-159562 (critical 9.9): Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server",
+            "item_type": "record",
+            "summary": "added: CVE-2026-159562 (critical 9.9): Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server",
+            "after": {
+              "title": "CVE-2026-159562 (critical 9.9): Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server",
+              "summary": "Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server when the Source Hydrator is enabled, follow committed symbolic links into their clone's .git directory because the symlink check does not reject links into .git. An attacker who can push to a tracked repository can symlink kustomization.yaml, the Helm dependency marker, or hydrated output files into .git to overwrite HEAD, so a committed Git configuration runs arbitrary commands as the server user on the next fetch.",
+              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159562",
+              "published_at": "2026-12-24T21:18:05.800Z",
+              "id": "CVE-2026-159562"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-17T00:00:00.000&pubEndDate=2026-12-24T23:59:59.999&cvssV3Severity=CRITICAL",
+            "content_type": "application/json",
+            "elapsed_ms": 154,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "id=cve.id",
+                  "published=cve.published",
+                  "text=cve.descriptions.0.value",
+                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
+                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
+                ]
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
+                  "summary=text",
+                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
+                  "published_at=published + \"Z\""
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "id"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "id",
+                "namespace": "critical-vulnerabilities",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true,
+                "remember": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159562"
+    },
+    {
       "id": "9caa92da1eb4e9999156",
       "title": "CVE-2026-157897 (critical 9.9): SeaDoc sdoc-server through 3.0.11 contains a prototype pollution vulnerability in applyOperations() that allows",
       "content_text": "SeaDoc sdoc-server through 3.0.11 contains a prototype pollution vulnerability in applyOperations() that allows authenticated users or edit-enabled share link holders to write Object.prototype keys via crafted slate operations. Attackers can send set_node and insert_node operations with __proto__ paths to bypass auth checks, inject SQL through the MySQL connection, and execute OS commands via Seahub pickle deserialization.",
@@ -15843,220 +16057,6 @@
         }
       },
       "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158278"
-    },
-    {
-      "id": "05efa5507cef42bfd463",
-      "title": "CVE-2026-158271 (critical 9.3): rConfig Core 8.0.0 before 8.3.10 and rConfig Pro 8.0.0 before 8.5.1 contain a cross-site scripting vulnerability",
-      "content_text": "rConfig Core 8.0.0 before 8.3.10 and rConfig Pro 8.0.0 before 8.5.1 contain a cross-site scripting vulnerability via client-side Vue template injection on sign-in pages, allowing attackers to execute script in victims' browsers. Authenticated users can store Vue expressions in the login banner via PATCH /api/settings/banner/1, and unauthenticated attackers can craft /password/reset/{token} links to steal sign-in credentials and act within victim sessions.",
-      "date_published": "2026-12-22T23:18:36Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "05efa5507cef42bfd463",
-          "source": "web",
-          "type": "change",
-          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-158271",
-          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL",
-          "timestamp": null,
-          "observed_at": "2026-12-22T23:52:10Z",
-          "data": {
-            "change": "added",
-            "label": "CVE-2026-158271 (critical 9.3): rConfig Core 8.0.0 before 8.3.10 and rConfig Pro 8.0.0 before 8.5.1 contain a cross-site scripting vulnerability",
-            "item_type": "record",
-            "summary": "added: CVE-2026-158271 (critical 9.3): rConfig Core 8.0.0 before 8.3.10 and rConfig Pro 8.0.0 before 8.5.1 contain a cross-site scripting vulnerability",
-            "after": {
-              "title": "CVE-2026-158271 (critical 9.3): rConfig Core 8.0.0 before 8.3.10 and rConfig Pro 8.0.0 before 8.5.1 contain a cross-site scripting vulnerability",
-              "summary": "rConfig Core 8.0.0 before 8.3.10 and rConfig Pro 8.0.0 before 8.5.1 contain a cross-site scripting vulnerability via client-side Vue template injection on sign-in pages, allowing attackers to execute script in victims' browsers. Authenticated users can store Vue expressions in the login banner via PATCH /api/settings/banner/1, and unauthenticated attackers can craft /password/reset/{token} links to steal sign-in credentials and act within victim sessions.",
-              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158271",
-              "published_at": "2026-12-22T23:18:36.217Z",
-              "id": "CVE-2026-158271"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL",
-            "content_type": "application/json",
-            "elapsed_ms": 136,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "id=cve.id",
-                  "published=cve.published",
-                  "text=cve.descriptions.0.value",
-                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
-                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
-                  "summary=text",
-                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
-                  "published_at=published + \"Z\""
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "id"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "id",
-                "namespace": "critical-vulnerabilities",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true,
-                "remember": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158271"
-    },
-    {
-      "id": "b76df476718107a216c0",
-      "title": "CVE-2026-158251 (critical 9.1): Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN",
-      "content_text": "Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN administrators to execute root commands by abusing inconsistent subnet identifier parsing. Attackers holding the PVESDNAdmin role can create a subnet with shell metacharacters interpolated into ifupdown2 route or SNAT lines, executing commands as root on every cluster node.",
-      "date_published": "2026-12-22T23:18:32Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "b76df476718107a216c0",
-          "source": "web",
-          "type": "change",
-          "key": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL#CVE-2026-158251",
-          "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL",
-          "timestamp": null,
-          "observed_at": "2026-12-22T23:52:10Z",
-          "data": {
-            "change": "added",
-            "label": "CVE-2026-158251 (critical 9.1): Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN",
-            "item_type": "record",
-            "summary": "added: CVE-2026-158251 (critical 9.1): Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN",
-            "after": {
-              "title": "CVE-2026-158251 (critical 9.1): Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN",
-              "summary": "Proxmox VE libpve-network-api-perl before 1.6.16 contains an OS command injection vulnerability that allows SDN administrators to execute root commands by abusing inconsistent subnet identifier parsing. Attackers holding the PVESDNAdmin role can create a subnet with shell metacharacters interpolated into ifupdown2 route or SNAT lines, executing commands as root on every cluster node.",
-              "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158251",
-              "published_at": "2026-12-22T23:18:32.437Z",
-              "id": "CVE-2026-158251"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?pubStartDate=2026-12-15T00:00:00.000&pubEndDate=2026-12-22T23:59:59.999&cvssV3Severity=CRITICAL",
-            "content_type": "application/json",
-            "elapsed_ms": 136,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "id=cve.id",
-                  "published=cve.published",
-                  "text=cve.descriptions.0.value",
-                  "first=cve.metrics.cvssMetricV31.0.cvssData.baseScore",
-                  "second=cve.metrics.cvssMetricV31.1.cvssData.baseScore"
-                ]
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "title=id + \" (critical\" + default(\" \" + max(first, second), \"\") + \"): \" + replace(replace(text, \"\\\\s+\", \" \"), \"^(.{0,110}[^ ]*).*$\", \"\\\\1\")",
-                  "summary=text",
-                  "link=\"https://nvd.nist.gov/vuln/detail/\" + id",
-                  "published_at=published + \"Z\""
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "id"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "id",
-                "namespace": "critical-vulnerabilities",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true,
-                "remember": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-158251"
     }
   ]
 }
