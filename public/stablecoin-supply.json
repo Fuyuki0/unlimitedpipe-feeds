@@ -9,6 +9,118 @@
   },
   "items": [
     {
+      "id": "cd5190e1f7e6700a34f1",
+      "title": "USDT minted $254.8M in a day, supply now $169.6B",
+      "content_text": "Tether (USDT): +$254.8M in 24 hours; week before: $170B.",
+      "date_published": "2026-12-28T13:42:08Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "cd5190e1f7e6700a34f1",
+          "source": "web",
+          "type": "change",
+          "key": "https://stablecoins.llama.fi/stablecoins?includePrices=false#USDT 2026-12-28",
+          "source_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
+          "timestamp": null,
+          "observed_at": "2026-12-28T13:42:08Z",
+          "data": {
+            "change": "added",
+            "label": "USDT minted $254.8M in a day, supply now $169.6B",
+            "item_type": "record",
+            "summary": "added: USDT minted $254.8M in a day, supply now $169.6B",
+            "after": {
+              "id": "1",
+              "name": "Tether",
+              "symbol": "USDT",
+              "gecko_id": "tether",
+              "pegType": "peggedUSD",
+              "priceSource": "defillama",
+              "pegMechanism": "fiat-backed",
+              "circulating": {
+                "peggedUSD": 169561486800.45602
+              },
+              "circulatingPrevDay": {
+                "peggedUSD": 169306731500.75427
+              },
+              "circulatingPrevWeek": {
+                "peggedUSD": 169978596830.2957
+              },
+              "price": 0.99904,
+              "supply": 169561486800.45602,
+              "change": 254755299.7017517,
+              "moved": "+$254.8M",
+              "title": "USDT minted $254.8M in a day, supply now $169.6B",
+              "summary": "Tether (USDT): +$254.8M in 24 hours; week before: $170B.",
+              "link": "https://defillama.com/stablecoin/tether",
+              "day_key": "USDT 2026-12-28"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
+            "content_type": "application/json",
+            "elapsed_ms": 21,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "supply=circulating.peggedUSD",
+                  "change=circulating.peggedUSD - circulatingPrevDay.peggedUSD"
+                ]
+              }
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "supply >= 1000000000 and abs(change) >= 100000000"
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "moved=replace(replace(short(change), \"^(-?)\", \"\\\\1$\"), \"^\\\\$\", \"+$\")",
+                  "title=symbol + \" \" + replace(replace(moved, \"^\\\\+\\\\$\", \"minted $\"), \"^-\\\\$\", \"burned $\") + \" in a day, supply now $\" + short(supply)",
+                  "summary=name + \" (\" + symbol + \"): \" + moved + \" in 24 hours; week before: $\" + short(circulatingPrevWeek.peggedUSD) + \".\"",
+                  "link=\"https://defillama.com/stablecoin/\" + gecko_id",
+                  "day_key=symbol + \" 2026-12-28\""
+                ],
+                "drop": [
+                  "chainCirculating",
+                  "chains",
+                  "circulatingPrevMonth"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "day_key",
+                "namespace": "stablecoin-supply",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://defillama.com/stablecoin/tether"
+    },
+    {
       "id": "9394ac68b6b4479c1745",
       "title": "USDC burned $119.9M in a day, supply now $69.2B",
       "content_text": "USD Coin (USDC): -$119.9M in 24 hours; week before: $69.3B.",
@@ -11095,118 +11207,6 @@
         }
       },
       "url": "https://defillama.com/stablecoin/usd1-wlfi"
-    },
-    {
-      "id": "2a32c3f3284746cf4f8c",
-      "title": "OUSD minted $226.4M in a day, supply now $1.5B",
-      "content_text": "Open USD (OUSD): +$226.4M in 24 hours; week before: $1B.",
-      "date_published": "2026-12-06T00:12:39Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "2a32c3f3284746cf4f8c",
-          "source": "web",
-          "type": "change",
-          "key": "https://stablecoins.llama.fi/stablecoins?includePrices=false#OUSD 2026-12-06",
-          "source_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
-          "timestamp": null,
-          "observed_at": "2026-12-06T00:12:39Z",
-          "data": {
-            "change": "added",
-            "label": "OUSD minted $226.4M in a day, supply now $1.5B",
-            "item_type": "record",
-            "summary": "added: OUSD minted $226.4M in a day, supply now $1.5B",
-            "after": {
-              "id": "443",
-              "name": "Open USD",
-              "symbol": "OUSD",
-              "gecko_id": "open-usd",
-              "pegType": "peggedUSD",
-              "priceSource": "defillama",
-              "pegMechanism": "fiat-backed",
-              "circulating": {
-                "peggedUSD": 1486384950.0044522
-              },
-              "circulatingPrevDay": {
-                "peggedUSD": 1259954206.280447
-              },
-              "circulatingPrevWeek": {
-                "peggedUSD": 1010984044.0757482
-              },
-              "price": 1.0004494837532174,
-              "supply": 1486384950.0044522,
-              "change": 226430743.72400522,
-              "moved": "+$226.4M",
-              "title": "OUSD minted $226.4M in a day, supply now $1.5B",
-              "summary": "Open USD (OUSD): +$226.4M in 24 hours; week before: $1B.",
-              "link": "https://defillama.com/stablecoin/open-usd",
-              "day_key": "OUSD 2026-12-06"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
-            "content_type": "application/json",
-            "elapsed_ms": 41,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "supply=circulating.peggedUSD",
-                  "change=circulating.peggedUSD - circulatingPrevDay.peggedUSD"
-                ]
-              }
-            },
-            {
-              "step": "filter",
-              "version": "0.10.62",
-              "args": {
-                "expr": "supply >= 1000000000 and abs(change) >= 100000000"
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "moved=replace(replace(short(change), \"^(-?)\", \"\\\\1$\"), \"^\\\\$\", \"+$\")",
-                  "title=symbol + \" \" + replace(replace(moved, \"^\\\\+\\\\$\", \"minted $\"), \"^-\\\\$\", \"burned $\") + \" in a day, supply now $\" + short(supply)",
-                  "summary=name + \" (\" + symbol + \"): \" + moved + \" in 24 hours; week before: $\" + short(circulatingPrevWeek.peggedUSD) + \".\"",
-                  "link=\"https://defillama.com/stablecoin/\" + gecko_id",
-                  "day_key=symbol + \" 2026-12-06\""
-                ],
-                "drop": [
-                  "chainCirculating",
-                  "chains",
-                  "circulatingPrevMonth"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "day_key",
-                "namespace": "stablecoin-supply",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://defillama.com/stablecoin/open-usd"
     }
   ]
 }
