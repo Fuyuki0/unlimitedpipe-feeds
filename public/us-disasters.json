@@ -9,6 +9,92 @@
   },
   "items": [
     {
+      "id": "6e2210e3f4cdbe18fdb2",
+      "title": "Fire management declared: Kona Fire, Hawaii (FM-5680)",
+      "content_text": "FEMA fire management declaration for Hawaii (fire), declared 2026-12-29.",
+      "date_published": "2026-12-29T00:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "6e2210e3f4cdbe18fdb2",
+          "source": "web",
+          "type": "change",
+          "key": "https://www.fema.gov/api/open/v1/FemaWebDisasterDeclarations?$orderby=declarationDate%20desc&$top=50#5680",
+          "source_url": "https://www.fema.gov/api/open/v1/FemaWebDisasterDeclarations?$orderby=declarationDate%20desc&$top=50",
+          "timestamp": null,
+          "observed_at": "2026-12-31T12:55:48Z",
+          "data": {
+            "change": "added",
+            "label": "Fire management declared: Kona Fire, Hawaii (FM-5680)",
+            "item_type": "record",
+            "summary": "added: Fire management declared: Kona Fire, Hawaii (FM-5680)",
+            "after": {
+              "title": "Fire management declared: Kona Fire, Hawaii (FM-5680)",
+              "summary": "FEMA fire management declaration for Hawaii (fire), declared 2026-12-29.",
+              "link": "https://www.fema.gov/disaster/5680",
+              "published_at": "2026-12-29T00:00:00.000Z",
+              "number": 5680
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.fema.gov/api/open/v1/FemaWebDisasterDeclarations?$orderby=declarationDate%20desc&$top=50",
+            "content_type": "application/json",
+            "elapsed_ms": 287,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "kind=replace(replace(declarationType, \"^Major Disaster$\", \"Major disaster\"), \"^Fire Management$\", \"Fire management\")",
+                  "code=replace(replace(replace(declarationType, \"^Major Disaster$\", \"DR\"), \"^Emergency$\", \"EM\"), \"^Fire Management$\", \"FM\")",
+                  "title=kind + \" declared: \" + readable(disasterName) + \", \" + stateName + \" (\" + code + \"-\" + disasterNumber + \")\"",
+                  "summary=\"FEMA \" + lower(kind) + \" declaration for \" + stateName + \" (\" + lower(incidentType) + \"), declared \" + replace(declarationDate, \"T.*$\", \"\") + \".\"",
+                  "link=\"https://www.fema.gov/disaster/\" + disasterNumber",
+                  "published_at=declarationDate",
+                  "number=disasterNumber"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "number"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "number",
+                "namespace": "us-disasters",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://www.fema.gov/disaster/5680"
+    },
+    {
       "id": "dcc1e97764a9cadd647e",
       "title": "Major disaster declared: Severe Storms, New Jersey (DR-4967)",
       "content_text": "FEMA major disaster declaration for New Jersey (coastal storm), declared 2026-12-02.",
