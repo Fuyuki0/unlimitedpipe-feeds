@@ -1,13 +1,114 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "US economic data releases",
-  "home_page_url": "https://www.census.gov/economic-indicators/indicator.xml",
+  "home_page_url": "https://www.dol.gov/rss/releases.xml",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
     "generator": "UnlimitedPipe 0.10.62"
   },
   "items": [
+    {
+      "id": "e8d08159f41d06bbc904",
+      "title": "Labor Department: Unemployment Insurance Weekly Claims Report",
+      "content_text": "In the week ending December 26, the advance figure for seasonally adjusted initial claims was 188,000, an increase of 6,000 from the previous week's revised level. The previous week's level was revised up by 1,000 from 181,000 to 182,000. The 4-week moving average was 186,250, an increase of 1,750 from the previous week's unrevised average of 184,500.",
+      "date_published": "2026-12-31T12:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "e8d08159f41d06bbc904",
+          "source": "rss",
+          "type": "change",
+          "key": "http://www.dol.gov/newsroom/releases/eta/eta20261231",
+          "source_url": "https://www.dol.gov/rss/releases.xml",
+          "timestamp": null,
+          "observed_at": "2026-12-31T19:38:32Z",
+          "data": {
+            "change": "added",
+            "label": "Labor Department: Unemployment Insurance Weekly Claims Report",
+            "item_type": "entry",
+            "summary": "added: Labor Department: Unemployment Insurance Weekly Claims Report",
+            "after": {
+              "title": "Labor Department: Unemployment Insurance Weekly Claims Report",
+              "link": "http://www.dol.gov/newsroom/releases/eta/eta20261231",
+              "id": "http://www.dol.gov/newsroom/releases/eta/eta20261231",
+              "author": "",
+              "published_at": "2026-12-31T12:00:00Z",
+              "updated_at": "2026-12-31T12:00:00Z",
+              "summary": "In the week ending December 26, the advance figure for seasonally adjusted initial claims was 188,000, an increase of 6,000 from the previous week's revised level. The previous week's level was revised up by 1,000 from 181,000 to 182,000. The 4-week moving average was 186,250, an increase of 1,750 from the previous week's unrevised average of 184,500.",
+              "categories": [],
+              "feed": {
+                "title": "DOL News Releases and Briefs",
+                "url": "http://www.dol.gov/",
+                "feed_url": "https://www.dol.gov/rss/releases.xml"
+              },
+              "agency": "Labor Department"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://www.dol.gov/rss/releases.xml",
+            "elapsed_ms": 109,
+            "not_modified": false,
+            "method": "rss20"
+          },
+          "provenance": [
+            {
+              "step": "rss",
+              "version": "0.10.62"
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "not (source_url contains \"dol.gov\") or title matches \"(?i)weekly claims|employment situation|job openings\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "agency=replace(replace(replace(source_url, \"^.*bea\\\\.gov.*$\", \"BEA\"), \"^.*census\\\\.gov.*$\", \"Census Bureau\"), \"^.*dol\\\\.gov.*$\", \"Labor Department\")",
+                  "title=agency + \": \" + title"
+                ]
+              }
+            },
+            {
+              "step": "dedupe",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "link"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "namespace": "us-economy",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "http://www.dol.gov/newsroom/releases/eta/eta20261231"
+    },
     {
       "id": "952ae04b6fe537239c74",
       "title": "Census Bureau: Advance Retail Inventories",
@@ -10006,107 +10107,6 @@
         }
       },
       "url": "https://www.bea.gov/news/2019/local-area-gross-domestic-product-2018"
-    },
-    {
-      "id": "ce29acd86dbc05db50ce",
-      "title": "BEA: Gross Domestic Product for the Commonwealth of the Northern Mariana Islands (CNMI), 2018",
-      "content_text": "The estimates of GDP for the CNMI show that real GDP-GDP adjusted to remove price changes-decreased 19.6 percent in 2018 after increasing 25.5 percent in 2017 (see Table 1.3). For comparison, real GDP for the United States (excluding the territories) increased 2.9 percent in 2018 after increasing 2.4 percent in 2017. Full Text",
-      "date_published": "2019-11-07T00:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "ce29acd86dbc05db50ce",
-          "source": "rss",
-          "type": "change",
-          "key": "https://www.bea.gov/news/2019/gross-domestic-product-commonwealth-northern-mariana-islands-cnmi-2018",
-          "source_url": "https://apps.bea.gov/rss/rss.xml",
-          "timestamp": null,
-          "observed_at": "2026-09-27T11:59:51Z",
-          "data": {
-            "change": "added",
-            "label": "BEA: Gross Domestic Product for the Commonwealth of the Northern Mariana Islands (CNMI), 2018",
-            "item_type": "entry",
-            "summary": "added: BEA: Gross Domestic Product for the Commonwealth of the Northern Mariana Islands (CNMI), 2018",
-            "after": {
-              "title": "BEA: Gross Domestic Product for the Commonwealth of the Northern Mariana Islands (CNMI), 2018",
-              "link": "https://www.bea.gov/news/2019/gross-domestic-product-commonwealth-northern-mariana-islands-cnmi-2018",
-              "id": "https://www.bea.gov/news/2019/gross-domestic-product-commonwealth-northern-mariana-islands-cnmi-2018",
-              "author": null,
-              "published_at": "2019-11-07T00:00:00Z",
-              "updated_at": "2019-11-07T00:00:00Z",
-              "summary": "The estimates of GDP for the CNMI show that real GDP-GDP adjusted to remove price changes-decreased 19.6 percent in 2018 after increasing 25.5 percent in 2017 (see Table 1.3). For comparison, real GDP for the United States (excluding the territories) increased 2.9 percent in 2018 after increasing 2.4 percent in 2017. Full Text",
-              "categories": [],
-              "feed": {
-                "title": "U.S. Bureau of Economic Analysis",
-                "url": "https://www.bea.gov",
-                "feed_url": "https://apps.bea.gov/rss/rss.xml"
-              },
-              "agency": "BEA"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://apps.bea.gov/rss/rss.xml",
-            "elapsed_ms": 325,
-            "not_modified": false,
-            "method": "rss20"
-          },
-          "provenance": [
-            {
-              "step": "rss",
-              "version": "0.10.4"
-            },
-            {
-              "step": "filter",
-              "version": "0.10.4",
-              "args": {
-                "expr": "not (source_url contains \"dol.gov\") or title matches \"(?i)weekly claims|employment situation|job openings\""
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.4",
-              "args": {
-                "assign": [
-                  "agency=replace(replace(replace(source_url, \"^.*bea\\\\.gov.*$\", \"BEA\"), \"^.*census\\\\.gov.*$\", \"Census Bureau\"), \"^.*dol\\\\.gov.*$\", \"Labor Department\")",
-                  "title=agency + \": \" + title"
-                ]
-              }
-            },
-            {
-              "step": "dedupe",
-              "version": "0.10.4",
-              "args": {
-                "by": [
-                  "link"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.4",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.4",
-              "args": {
-                "namespace": "us-economy",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://www.bea.gov/news/2019/gross-domestic-product-commonwealth-northern-mariana-islands-cnmi-2018"
     }
   ]
 }
