@@ -9,6 +9,118 @@
   },
   "items": [
     {
+      "id": "e6ac7a7e52ff84458a2d",
+      "title": "USDC burned $148.8M in a day, supply now $69B",
+      "content_text": "USD Coin (USDC): -$148.8M in 24 hours; week before: $69B.",
+      "date_published": "2026-12-31T00:25:58Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "e6ac7a7e52ff84458a2d",
+          "source": "web",
+          "type": "change",
+          "key": "https://stablecoins.llama.fi/stablecoins?includePrices=false#USDC 2026-12-31",
+          "source_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
+          "timestamp": null,
+          "observed_at": "2026-12-31T00:25:58Z",
+          "data": {
+            "change": "added",
+            "label": "USDC burned $148.8M in a day, supply now $69B",
+            "item_type": "record",
+            "summary": "added: USDC burned $148.8M in a day, supply now $69B",
+            "after": {
+              "id": "2",
+              "name": "USD Coin",
+              "symbol": "USDC",
+              "gecko_id": "usd-coin",
+              "pegType": "peggedUSD",
+              "priceSource": "defillama",
+              "pegMechanism": "fiat-backed",
+              "circulating": {
+                "peggedUSD": 69017415774.5171
+              },
+              "circulatingPrevDay": {
+                "peggedUSD": 69166257328.75952
+              },
+              "circulatingPrevWeek": {
+                "peggedUSD": 68970811276.06897
+              },
+              "price": 0.9998190865,
+              "supply": 69017415774.5171,
+              "change": -148841554.24241638,
+              "moved": "-$148.8M",
+              "title": "USDC burned $148.8M in a day, supply now $69B",
+              "summary": "USD Coin (USDC): -$148.8M in 24 hours; week before: $69B.",
+              "link": "https://defillama.com/stablecoin/usd-coin",
+              "day_key": "USDC 2026-12-31"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
+            "content_type": "application/json",
+            "elapsed_ms": 30,
+            "not_modified": false,
+            "method": "json"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "supply=circulating.peggedUSD",
+                  "change=circulating.peggedUSD - circulatingPrevDay.peggedUSD"
+                ]
+              }
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "supply >= 1000000000 and abs(change) >= 100000000"
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "moved=replace(replace(short(change), \"^(-?)\", \"\\\\1$\"), \"^\\\\$\", \"+$\")",
+                  "title=symbol + \" \" + replace(replace(moved, \"^\\\\+\\\\$\", \"minted $\"), \"^-\\\\$\", \"burned $\") + \" in a day, supply now $\" + short(supply)",
+                  "summary=name + \" (\" + symbol + \"): \" + moved + \" in 24 hours; week before: $\" + short(circulatingPrevWeek.peggedUSD) + \".\"",
+                  "link=\"https://defillama.com/stablecoin/\" + gecko_id",
+                  "day_key=symbol + \" 2026-12-31\""
+                ],
+                "drop": [
+                  "chainCirculating",
+                  "chains",
+                  "circulatingPrevMonth"
+                ]
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "day_key",
+                "namespace": "stablecoin-supply",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://defillama.com/stablecoin/usd-coin"
+    },
+    {
       "id": "10236b5a8dcbf454eb30",
       "title": "USDC burned $266.1M in a day, supply now $69.1B",
       "content_text": "USD Coin (USDC): -$266.1M in 24 hours; week before: $69B.",
@@ -11095,118 +11207,6 @@
         }
       },
       "url": "https://defillama.com/stablecoin/usds"
-    },
-    {
-      "id": "775e0e0ef34afa9f584f",
-      "title": "USDf burned $188.4M in a day, supply now $1.3B",
-      "content_text": "Falcon USD (USDf): -$188.4M in 24 hours; week before: $1.5B.",
-      "date_published": "2026-12-07T00:33:58Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "775e0e0ef34afa9f584f",
-          "source": "web",
-          "type": "change",
-          "key": "https://stablecoins.llama.fi/stablecoins?includePrices=false#USDf 2026-12-07",
-          "source_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
-          "timestamp": null,
-          "observed_at": "2026-12-07T00:33:58Z",
-          "data": {
-            "change": "added",
-            "label": "USDf burned $188.4M in a day, supply now $1.3B",
-            "item_type": "record",
-            "summary": "added: USDf burned $188.4M in a day, supply now $1.3B",
-            "after": {
-              "id": "246",
-              "name": "Falcon USD",
-              "symbol": "USDf",
-              "gecko_id": "falcon-finance",
-              "pegType": "peggedUSD",
-              "priceSource": "defillama",
-              "pegMechanism": "crypto-backed",
-              "circulating": {
-                "peggedUSD": 1300059636.3183084
-              },
-              "circulatingPrevDay": {
-                "peggedUSD": 1488425433.1957266
-              },
-              "circulatingPrevWeek": {
-                "peggedUSD": 1548479059.150801
-              },
-              "price": 0.9959342717209017,
-              "supply": 1300059636.3183084,
-              "change": -188365796.87741828,
-              "moved": "-$188.4M",
-              "title": "USDf burned $188.4M in a day, supply now $1.3B",
-              "summary": "Falcon USD (USDf): -$188.4M in 24 hours; week before: $1.5B.",
-              "link": "https://defillama.com/stablecoin/falcon-finance",
-              "day_key": "USDf 2026-12-07"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://stablecoins.llama.fi/stablecoins?includePrices=false",
-            "content_type": "application/json",
-            "elapsed_ms": 29,
-            "not_modified": false,
-            "method": "json"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "supply=circulating.peggedUSD",
-                  "change=circulating.peggedUSD - circulatingPrevDay.peggedUSD"
-                ]
-              }
-            },
-            {
-              "step": "filter",
-              "version": "0.10.62",
-              "args": {
-                "expr": "supply >= 1000000000 and abs(change) >= 100000000"
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "moved=replace(replace(short(change), \"^(-?)\", \"\\\\1$\"), \"^\\\\$\", \"+$\")",
-                  "title=symbol + \" \" + replace(replace(moved, \"^\\\\+\\\\$\", \"minted $\"), \"^-\\\\$\", \"burned $\") + \" in a day, supply now $\" + short(supply)",
-                  "summary=name + \" (\" + symbol + \"): \" + moved + \" in 24 hours; week before: $\" + short(circulatingPrevWeek.peggedUSD) + \".\"",
-                  "link=\"https://defillama.com/stablecoin/\" + gecko_id",
-                  "day_key=symbol + \" 2026-12-07\""
-                ],
-                "drop": [
-                  "chainCirculating",
-                  "chains",
-                  "circulatingPrevMonth"
-                ]
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "day_key",
-                "namespace": "stablecoin-supply",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://defillama.com/stablecoin/falcon-finance"
     }
   ]
 }
