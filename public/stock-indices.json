@@ -1,7 +1,7 @@
 {
   "version": "https://jsonfeed.org/version/1.1",
   "title": "Stock indices, latest close (via FRED)",
-  "home_page_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01",
+  "home_page_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02",
   "description": "Events collected by UnlimitedPipe 0.10.62",
   "_unlimitedpipe": {
     "schema": "unlimitedpipe.event/1",
@@ -9,135 +9,20 @@
   },
   "items": [
     {
-      "id": "7ae96aff728d13fbfa8b",
-      "title": "Nasdaq Composite: 24,493.17 on 2026-12-31",
-      "content_text": "Latest close of the Nasdaq Composite (2026-12-31), © Nasdaq, Inc., as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
-      "date_published": "2026-12-31T21:00:00Z",
-      "_unlimitedpipe": {
-        "event": {
-          "schema": "unlimitedpipe.event/1",
-          "id": "7ae96aff728d13fbfa8b",
-          "source": "web",
-          "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01#NASDAQCOM 2026-12-31",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01",
-          "timestamp": null,
-          "observed_at": "2027-01-01T05:20:03Z",
-          "data": {
-            "change": "added",
-            "label": "Nasdaq Composite: 24,493.17 on 2026-12-31",
-            "item_type": "record",
-            "summary": "added: Nasdaq Composite: 24,493.17 on 2026-12-31",
-            "after": {
-              "title": "Nasdaq Composite: 24,493.17 on 2026-12-31",
-              "summary": "Latest close of the Nasdaq Composite (2026-12-31), © Nasdaq, Inc., as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
-              "link": "https://fred.stlouisfed.org/series/NASDAQCOM",
-              "published_at": "2026-12-31T21:00:00Z",
-              "day": "NASDAQCOM 2026-12-31"
-            }
-          },
-          "metadata": {
-            "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01",
-            "content_type": "application/csv",
-            "elapsed_ms": 269,
-            "not_modified": false,
-            "method": "csv"
-          },
-          "provenance": [
-            {
-              "step": "web",
-              "version": "0.10.62"
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "date=observation_date",
-                  "value=SP500|DJIA|NASDAQCOM|NIKKEI225|VIXCLS"
-                ]
-              }
-            },
-            {
-              "step": "filter",
-              "version": "0.10.62",
-              "args": {
-                "expr": "value matches \"^[\\\\d.]+$\" and value != \".\""
-              }
-            },
-            {
-              "step": "map",
-              "version": "0.10.62",
-              "args": {
-                "assign": [
-                  "series=replace(source_url, \"^.*[?&]id=([A-Z0-9]+).*$\", \"\\\\1\")",
-                  "name=replace(replace(replace(replace(series, \"^SP500$\", \"S&P 500\"), \"^NASDAQCOM$\", \"Nasdaq Composite\"), \"^DJIA$\", \"Dow Jones Industrial Average\"), \"^NIKKEI225$\", \"Nikkei 225\")",
-                  "name=replace(name, \"^VIXCLS$\", \"VIX volatility index\")",
-                  "owner=replace(replace(replace(replace(replace(series, \"^SP500$\", \"S&P Dow Jones Indices\"), \"^DJIA$\", \"S&P Dow Jones Indices\"), \"^NASDAQCOM$\", \"Nasdaq, Inc.\"), \"^NIKKEI225$\", \"Nikkei Inc.\"), \"^VIXCLS$\", \"Cboe Global Markets\")",
-                  "title=name + \": \" + commas(value, 2) + \" on \" + date",
-                  "summary=\"Latest close of the \" + name + \" (\" + date + \"), © \" + owner + \", as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.\"",
-                  "link=\"https://fred.stlouisfed.org/series/\" + series",
-                  "published_at=date + \"T21:00:00Z\"",
-                  "day=series + \" \" + date"
-                ]
-              }
-            },
-            {
-              "step": "select",
-              "version": "0.10.62",
-              "args": {
-                "fields": [
-                  "title",
-                  "summary",
-                  "link",
-                  "published_at",
-                  "day"
-                ]
-              }
-            },
-            {
-              "step": "sort",
-              "version": "0.10.62",
-              "args": {
-                "by": [
-                  "published_at"
-                ],
-                "reverse": true
-              }
-            },
-            {
-              "step": "diff",
-              "version": "0.10.62",
-              "args": {
-                "key": "day",
-                "namespace": "stock-indices",
-                "only": [
-                  "added"
-                ],
-                "emit_initial": true
-              }
-            }
-          ]
-        }
-      },
-      "url": "https://fred.stlouisfed.org/series/NASDAQCOM"
-    },
-    {
-      "id": "a65356b0f0631137d87c",
+      "id": "f8617971882571000299",
       "title": "Dow Jones Industrial Average: 49,520.78 on 2026-12-31",
       "content_text": "Latest close of the Dow Jones Industrial Average (2026-12-31), © S&P Dow Jones Indices, as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-31T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "a65356b0f0631137d87c",
+          "id": "f8617971882571000299",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01#DJIA 2026-12-31",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02#DJIA 2026-12-31",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "Dow Jones Industrial Average: 49,520.78 on 2026-12-31",
@@ -153,9 +38,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 248,
+            "elapsed_ms": 458,
             "not_modified": false,
             "method": "csv"
           },
@@ -239,20 +124,135 @@
       "url": "https://fred.stlouisfed.org/series/DJIA"
     },
     {
-      "id": "f9a661d0b234dbeee51c",
+      "id": "111916e5f98c5d5950f2",
+      "title": "Nasdaq Composite: 24,493.17 on 2026-12-31",
+      "content_text": "Latest close of the Nasdaq Composite (2026-12-31), © Nasdaq, Inc., as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
+      "date_published": "2026-12-31T21:00:00Z",
+      "_unlimitedpipe": {
+        "event": {
+          "schema": "unlimitedpipe.event/1",
+          "id": "111916e5f98c5d5950f2",
+          "source": "web",
+          "type": "change",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02#NASDAQCOM 2026-12-31",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02",
+          "timestamp": null,
+          "observed_at": "2027-01-02T00:39:58Z",
+          "data": {
+            "change": "added",
+            "label": "Nasdaq Composite: 24,493.17 on 2026-12-31",
+            "item_type": "record",
+            "summary": "added: Nasdaq Composite: 24,493.17 on 2026-12-31",
+            "after": {
+              "title": "Nasdaq Composite: 24,493.17 on 2026-12-31",
+              "summary": "Latest close of the Nasdaq Composite (2026-12-31), © Nasdaq, Inc., as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
+              "link": "https://fred.stlouisfed.org/series/NASDAQCOM",
+              "published_at": "2026-12-31T21:00:00Z",
+              "day": "NASDAQCOM 2026-12-31"
+            }
+          },
+          "metadata": {
+            "status": 200,
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02",
+            "content_type": "application/csv",
+            "elapsed_ms": 280,
+            "not_modified": false,
+            "method": "csv"
+          },
+          "provenance": [
+            {
+              "step": "web",
+              "version": "0.10.62"
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "date=observation_date",
+                  "value=SP500|DJIA|NASDAQCOM|NIKKEI225|VIXCLS"
+                ]
+              }
+            },
+            {
+              "step": "filter",
+              "version": "0.10.62",
+              "args": {
+                "expr": "value matches \"^[\\\\d.]+$\" and value != \".\""
+              }
+            },
+            {
+              "step": "map",
+              "version": "0.10.62",
+              "args": {
+                "assign": [
+                  "series=replace(source_url, \"^.*[?&]id=([A-Z0-9]+).*$\", \"\\\\1\")",
+                  "name=replace(replace(replace(replace(series, \"^SP500$\", \"S&P 500\"), \"^NASDAQCOM$\", \"Nasdaq Composite\"), \"^DJIA$\", \"Dow Jones Industrial Average\"), \"^NIKKEI225$\", \"Nikkei 225\")",
+                  "name=replace(name, \"^VIXCLS$\", \"VIX volatility index\")",
+                  "owner=replace(replace(replace(replace(replace(series, \"^SP500$\", \"S&P Dow Jones Indices\"), \"^DJIA$\", \"S&P Dow Jones Indices\"), \"^NASDAQCOM$\", \"Nasdaq, Inc.\"), \"^NIKKEI225$\", \"Nikkei Inc.\"), \"^VIXCLS$\", \"Cboe Global Markets\")",
+                  "title=name + \": \" + commas(value, 2) + \" on \" + date",
+                  "summary=\"Latest close of the \" + name + \" (\" + date + \"), © \" + owner + \", as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.\"",
+                  "link=\"https://fred.stlouisfed.org/series/\" + series",
+                  "published_at=date + \"T21:00:00Z\"",
+                  "day=series + \" \" + date"
+                ]
+              }
+            },
+            {
+              "step": "select",
+              "version": "0.10.62",
+              "args": {
+                "fields": [
+                  "title",
+                  "summary",
+                  "link",
+                  "published_at",
+                  "day"
+                ]
+              }
+            },
+            {
+              "step": "sort",
+              "version": "0.10.62",
+              "args": {
+                "by": [
+                  "published_at"
+                ],
+                "reverse": true
+              }
+            },
+            {
+              "step": "diff",
+              "version": "0.10.62",
+              "args": {
+                "key": "day",
+                "namespace": "stock-indices",
+                "only": [
+                  "added"
+                ],
+                "emit_initial": true
+              }
+            }
+          ]
+        }
+      },
+      "url": "https://fred.stlouisfed.org/series/NASDAQCOM"
+    },
+    {
+      "id": "05fed3476dc96efc55d6",
       "title": "S&P 500: 7,331.44 on 2026-12-30",
       "content_text": "Latest close of the S&P 500 (2026-12-30), © S&P Dow Jones Indices, as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-30T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "f9a661d0b234dbeee51c",
+          "id": "05fed3476dc96efc55d6",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-25&coed=2027-01-01#SP500 2026-12-30",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-26&coed=2027-01-02#SP500 2026-12-30",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "S&P 500: 7,331.44 on 2026-12-30",
@@ -268,9 +268,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 402,
+            "elapsed_ms": 260,
             "not_modified": false,
             "method": "csv"
           },
@@ -354,20 +354,20 @@
       "url": "https://fred.stlouisfed.org/series/SP500"
     },
     {
-      "id": "40a7ef0dd36577582d1a",
+      "id": "80486011dcd393814caa",
       "title": "Dow Jones Industrial Average: 49,962.51 on 2026-12-30",
       "content_text": "Latest close of the Dow Jones Industrial Average (2026-12-30), © S&P Dow Jones Indices, as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-30T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "40a7ef0dd36577582d1a",
+          "id": "80486011dcd393814caa",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01#DJIA 2026-12-30",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02#DJIA 2026-12-30",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "Dow Jones Industrial Average: 49,962.51 on 2026-12-30",
@@ -383,9 +383,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 248,
+            "elapsed_ms": 458,
             "not_modified": false,
             "method": "csv"
           },
@@ -469,20 +469,20 @@
       "url": "https://fred.stlouisfed.org/series/DJIA"
     },
     {
-      "id": "39ec258bba933f81fd8b",
+      "id": "834c782d8da185ceee7c",
       "title": "Nasdaq Composite: 24,729.82 on 2026-12-30",
       "content_text": "Latest close of the Nasdaq Composite (2026-12-30), © Nasdaq, Inc., as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-30T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "39ec258bba933f81fd8b",
+          "id": "834c782d8da185ceee7c",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01#NASDAQCOM 2026-12-30",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02#NASDAQCOM 2026-12-30",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "Nasdaq Composite: 24,729.82 on 2026-12-30",
@@ -498,9 +498,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 373,
+            "elapsed_ms": 280,
             "not_modified": false,
             "method": "csv"
           },
@@ -584,20 +584,20 @@
       "url": "https://fred.stlouisfed.org/series/NASDAQCOM"
     },
     {
-      "id": "075966d2a6238b2f3f1f",
+      "id": "a6ca14b82be09355ad45",
       "title": "Nikkei 225: 61,060.46 on 2026-12-30",
       "content_text": "Latest close of the Nikkei 225 (2026-12-30), © Nikkei Inc., as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-30T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "075966d2a6238b2f3f1f",
+          "id": "a6ca14b82be09355ad45",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225&cosd=2026-12-25&coed=2027-01-01#NIKKEI225 2026-12-30",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225&cosd=2026-12-26&coed=2027-01-02#NIKKEI225 2026-12-30",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "Nikkei 225: 61,060.46 on 2026-12-30",
@@ -613,9 +613,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 286,
+            "elapsed_ms": 277,
             "not_modified": false,
             "method": "csv"
           },
@@ -699,20 +699,20 @@
       "url": "https://fred.stlouisfed.org/series/NIKKEI225"
     },
     {
-      "id": "ebe08d17bfda92e0784d",
+      "id": "f49ce59fbee99603834b",
       "title": "VIX volatility index: 16.82 on 2026-12-30",
       "content_text": "Latest close of the VIX volatility index (2026-12-30), © Cboe Global Markets, as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-30T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "ebe08d17bfda92e0784d",
+          "id": "f49ce59fbee99603834b",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-12-25&coed=2027-01-01#VIXCLS 2026-12-30",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-12-26&coed=2027-01-02#VIXCLS 2026-12-30",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "VIX volatility index: 16.82 on 2026-12-30",
@@ -728,9 +728,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 291,
+            "elapsed_ms": 287,
             "not_modified": false,
             "method": "csv"
           },
@@ -814,20 +814,20 @@
       "url": "https://fred.stlouisfed.org/series/VIXCLS"
     },
     {
-      "id": "d39bca196ef70e702f83",
+      "id": "ca9ef2492971cc5c2a19",
       "title": "S&P 500: 7,393.40 on 2026-12-29",
       "content_text": "Latest close of the S&P 500 (2026-12-29), © S&P Dow Jones Indices, as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-29T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "d39bca196ef70e702f83",
+          "id": "ca9ef2492971cc5c2a19",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-25&coed=2027-01-01#SP500 2026-12-29",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-26&coed=2027-01-02#SP500 2026-12-29",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "S&P 500: 7,393.40 on 2026-12-29",
@@ -843,9 +843,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 402,
+            "elapsed_ms": 260,
             "not_modified": false,
             "method": "csv"
           },
@@ -929,20 +929,20 @@
       "url": "https://fred.stlouisfed.org/series/SP500"
     },
     {
-      "id": "ab7f219720a821b640f0",
+      "id": "9bc782af37ee24c1d5c5",
       "title": "Dow Jones Industrial Average: 50,455.94 on 2026-12-29",
       "content_text": "Latest close of the Dow Jones Industrial Average (2026-12-29), © S&P Dow Jones Indices, as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-29T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "ab7f219720a821b640f0",
+          "id": "9bc782af37ee24c1d5c5",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01#DJIA 2026-12-29",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02#DJIA 2026-12-29",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "Dow Jones Industrial Average: 50,455.94 on 2026-12-29",
@@ -958,9 +958,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DJIA&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 248,
+            "elapsed_ms": 458,
             "not_modified": false,
             "method": "csv"
           },
@@ -1044,20 +1044,20 @@
       "url": "https://fred.stlouisfed.org/series/DJIA"
     },
     {
-      "id": "00eda40715c74efb44d0",
+      "id": "273487fdf43699de3929",
       "title": "Nasdaq Composite: 24,936.33 on 2026-12-29",
       "content_text": "Latest close of the Nasdaq Composite (2026-12-29), © Nasdaq, Inc., as shown by FRED (Federal Reserve Bank of St. Louis). Its history is on FRED. Data, not investment advice.",
       "date_published": "2026-12-29T21:00:00Z",
       "_unlimitedpipe": {
         "event": {
           "schema": "unlimitedpipe.event/1",
-          "id": "00eda40715c74efb44d0",
+          "id": "273487fdf43699de3929",
           "source": "web",
           "type": "change",
-          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01#NASDAQCOM 2026-12-29",
-          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01",
+          "key": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02#NASDAQCOM 2026-12-29",
+          "source_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02",
           "timestamp": null,
-          "observed_at": "2027-01-01T00:32:14Z",
+          "observed_at": "2027-01-02T00:39:58Z",
           "data": {
             "change": "added",
             "label": "Nasdaq Composite: 24,936.33 on 2026-12-29",
@@ -1073,9 +1073,9 @@
           },
           "metadata": {
             "status": 200,
-            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-25&coed=2027-01-01",
+            "final_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2026-12-26&coed=2027-01-02",
             "content_type": "application/csv",
-            "elapsed_ms": 373,
+            "elapsed_ms": 280,
             "not_modified": false,
             "method": "csv"
           },
